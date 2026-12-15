@@ -1,0 +1,10 @@
+# Example ads.txt for pilaris.pro (IAB ads.txt / AdSense authorization)
+#
+# After AdSense approves the site, replace pub-XXXXXXXXXXXXXXXX below with
+# your real publisher ID, uncomment the line, rename this file to ads.txt,
+# and deploy it so https://www.pilaris.pro/ads.txt returns HTTP 200 with
+# Content-Type text/plain. Also serve the same file at the apex
+# https://pilaris.pro/ads.txt if the apex ever stops redirecting to www.
+# Google docs: https://support.google.com/adsense/answer/12171244
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
