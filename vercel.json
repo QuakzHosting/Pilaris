@@ -1,3 +1,9 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/register", "destination": "https://console.pilaris.pro", "statusCode": 301 },
+    { "source": "/register/", "destination": "https://console.pilaris.pro", "statusCode": 301 },
+    { "source": "/login", "destination": "https://console.pilaris.pro", "statusCode": 301 },
+    { "source": "/login/", "destination": "https://console.pilaris.pro", "statusCode": 301 }
+  ]
 }
