@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Consent Mode v2 defaults: denied everywhere until the visitor chooses.
+       This must stay before every other script on the page. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+  </script>
+
+  <title>Why Is My Minecraft Server Lagging? Fixes for Small Servers | Pilaris Guides</title>
+  <meta name="description" content="Diagnose Minecraft server lag on a small host: RAM and CPU limits, view distance, heavy plugins, entity farms, chunk pregeneration, Eco Sleep and when to upgrade." />
+  <link rel="canonical" href="https://www.pilaris.pro/guides/minecraft-server-lag/" />
+  <meta property="og:url" content="https://www.pilaris.pro/guides/minecraft-server-lag/" />
+  <meta property="og:title" content="Why Is My Minecraft Server Lagging? Fixes for Small Servers | Pilaris" />
+  <meta property="og:description" content="Diagnose Minecraft server lag on a small host: RAM and CPU limits, view distance, heavy plugins, entity farms, chunk pregeneration, Eco Sleep and when to upgrade." />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080A'/%3E%3Cpath d='M10 25V9.5l4.5-1.5V25H10Z' fill='%23fff'/%3E%3Cpath d='M18 25V5l4.5-1.5V25H18Z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <!-- AdSense activation (the single place to add it): after approval, put the
+       AdSense script here with your real publisher ID, e.g.
+       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+       Keep it below the Consent Mode default above. See README.md. -->
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Why Is My Minecraft Server Lagging? Fixes for Small Servers","description":"Diagnose Minecraft server lag on a small host: RAM and CPU limits, view distance, heavy plugins, entity farms, chunk pregeneration and when to upgrade.","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Organization","name":"Pilaris","url":"https://www.pilaris.pro/"},"publisher":{"@type":"Organization","name":"Pilaris","url":"https://www.pilaris.pro/","logo":{"@type":"ImageObject","url":"https://www.pilaris.pro/assets/pilaris-wordmark.png"}},"mainEntityOfPage":"https://www.pilaris.pro/guides/minecraft-server-lag/"}
+  </script>
+  <style>
+    html { scroll-padding-top: 6rem; }
+    ::selection { background: #F9FAFB; color: #07080A; }
+  </style>
+</head>
+<body class="overflow-x-hidden bg-obsidian font-sans text-ink antialiased">
+  <div class="relative isolate overflow-hidden border-b border-white/5">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#182030] via-[#171922] to-obsidian"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.08),transparent_55%)]"></div>
+    </div>
+    <header class="relative z-40">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5">
+        <a href="/" class="flex shrink-0 items-center" aria-label="Pilaris home">
+          <img src="/assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto sm:h-7" />
+        </a>
+        <nav class="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-2 backdrop-blur-md md:flex" aria-label="Primary">
+          <a href="/guides/" class="rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:bg-white/5">Guides</a>
+          <a href="/about/" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">About</a>
+          <a href="/contact/" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Contact</a>
+          <a href="https://console.pilaris.pro/docs" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Docs</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="/guides/" class="hidden text-[13px] font-medium text-gray-300 transition hover:text-white sm:inline-flex">All guides</a>
+          <a href="https://console.pilaris.pro" class="rounded-full bg-white px-5 py-2 text-[13px] font-semibold text-obsidian transition hover:bg-gray-200">Get started</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="relative z-10 mx-auto max-w-7xl px-6 pb-14 pt-8 sm:pb-20 sm:pt-14">
+      <div class="mx-auto max-w-3xl">
+        <p class="text-[11px] font-medium text-gray-400"><a href="/guides/" class="hover:text-white">Guides</a> <span class="mx-1 text-gray-600">/</span> Performance</p>
+        <h1 class="mt-4 font-serif text-5xl leading-[1.05] tracking-[-0.03em] text-white sm:text-6xl">Why is my Minecraft server lagging?</h1>
+        <p class="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-gray-400 sm:text-lg">Lag on a small server is usually one of five things: too many chunks visible, a plugin doing too much every tick, a world full of entities, a disk that is full, or simply a plan that is too small for the player count. Here is how to find out which one it is.</p>
+        <p class="mt-4 font-mono text-xs text-gray-500">Last updated: December 18, 2026</p>
+      </div>
+    </section>
+  </div>
+
+  <main class="mx-auto max-w-7xl px-6 py-12 sm:py-16">
+    <article class="mx-auto max-w-3xl space-y-10 text-[15px] leading-7 text-gray-300">
+      <section class="space-y-3">
+        <h2 class="text-xl font-semibold tracking-tight text-white">First, decide what kind of &ldquo;lag&rdquo; it is</h2>
+        <p>Three different problems get called lag, and they have different fixes:</p>
+        <ul class="list-disc space-y-2 pl-5">
+          <li><strong class="text-white">Low TPS / high MSPT</strong> - the server is slow: blocks reappear, mobs freeze, farms stop. This is server-side and is what this guide is about.</li>
+          <li><strong class="text-white">High ping</strong> - the server is fine but your connection to it is slow. Players see delay when mining or hitting entities, while the console looks healthy.</li>
+          <li><strong class="text-white">Low FPS</strong> - your client is struggling. Other players may be perfectly fine. Lower your render distance, shaders and graphics settings.</li>
+        </ul>
+        <p>On Paper you can type <code class="font-mono text-xs">/tps</code> and <code class="font-mono text-xs">/mspt</code> in the console to see which one you have. A TPS of 20 is perfect; anything below 19 is worth investigating.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">1. Look at RAM and CPU before changing anything</h2>
+        <p>Open your server&rsquo;s statistics in the Pilaris panel and watch them with players online. The starter plan is <strong class="text-white">4 GB RAM, 10 GB disk and 150% CPU</strong>. Two patterns matter:</p>
+        <ul class="list-disc space-y-2 pl-5">
+          <li><strong class="text-white">RAM pinned near 100% with periodic freezes</strong> - the Java heap is too small for the loaded chunks and entities, and garbage collection is struggling. Reduce load or add RAM.</li>
+          <li><strong class="text-white">CPU pinned at the limit, RAM comfortable</strong> - the server has too much work per tick. More RAM will not help; reduce work or add CPU.</li>
+        </ul>
+        <figure class="space-y-2">
+          <img src="/assets/pilaris-dashboard-all/shots/manage.png" alt="Pilaris server management page with live console and CPU and RAM telemetry" class="w-full rounded-xl border border-white/10" loading="lazy" />
+          <figcaption class="text-xs text-gray-500">The manage page shows live console output and CPU/RAM telemetry while players are online.</figcaption>
+        </figure>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">2. Lower view and simulation distance</h2>
+        <p>This is the single biggest win on a small server. Every player loads chunks in a radius around them, and each loaded chunk costs memory and tick time. In <code class="font-mono text-xs">server.properties</code>:</p>
+        <ul class="list-disc space-y-2 pl-5">
+          <li><code class="font-mono text-xs">view-distance=8</code> (or 6-8 for a 4 GB server with several players) instead of the default 10.</li>
+          <li><code class="font-mono text-xs">simulation-distance=4</code> to 6 - how far entities and farms actually tick. This often matters more than view distance.</li>
+          <li><code class="font-mono text-xs">entity-tracking-range</code> values can be lowered too if you run a busy public server.</li>
+        </ul>
+        <p>Restart after editing the file. Players will notice slightly shorter render distance, not a different game.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">3. Find the plugin or mod that is eating your tick</h2>
+        <p>If TPS drops only after you add something, you already have your suspect. Otherwise:</p>
+        <ul class="list-disc space-y-2 pl-5">
+          <li>Check the console for errors and warnings - a broken plugin can spam the log every tick.</li>
+          <li>Remove or disable half your plugins, restart, and test. Repeat to narrow it down.</li>
+          <li>Use a profiler. On Paper, <code class="font-mono text-xs">/timings</code> (or the spark plugin from Modrinth) shows which plugins and entities consume the most tick time.</li>
+          <li>Update plugins and the server jar. Old versions often contain known performance bugs.</li>
+          <li>Watch out for map plugins, anti-cheat, big hologram/scoreboard plugins and anything that scans every block or entity each tick.</li>
+        </ul>
+        <p>See <a href="/guides/plugins-and-mods/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">installing plugins and mods</a> for a safe way to add and remove them.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">4. Reduce entity and farm load</h2>
+        <p>Hundreds of villagers, item frames, hoppers, dropped items or mobs in unloaded-looking chunks still cost ticks when those chunks are loaded. Common culprits are giant mob farms, storage systems with hundreds of hoppers, and farms near spawn that are always loaded. Break or turn off what you do not use, limit farms per player, and avoid chunk loaders on a 4 GB plan.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">5. Chunk pregeneration: useful, but not free</h2>
+        <p>Pregenerating the world with a plugin such as Chunky prevents the &ldquo;exploration lag&rdquo; caused by generating new chunks while players move. On the starter plan it is also a real workload: pregeneration pegs the CPU and grows the world folder fast on your <strong class="text-white">10 GB disk</strong>. A large radius can fill the disk and crash the server, and a pregen running while players are online makes the lag worse, not better.</p>
+        <p>If you do it: take a backup, check free disk first, pregenerate a modest radius in batches while nobody is online, stop if the disk gets tight, and delete the pregen plugin when you are done. Do not start a massive pregen the day before you want to play.</p>
+        <figure class="space-y-2">
+          <img src="/assets/pilaris-dashboard-all/shots/worlds.png" alt="Pilaris world management screen listing worlds and dimensions" class="w-full rounded-xl border border-white/10" loading="lazy" />
+          <figcaption class="text-xs text-gray-500">World size and dimensions are managed from the Worlds tab - check them before a pregen.</figcaption>
+        </figure>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">6. Eco Sleep is not lag</h2>
+        <p>An empty server goes to sleep after 15 minutes under Eco Sleep. The first player after that waits about 45 seconds for it to wake. That delay is expected; if players think the server is down, tell them to wait a minute. If the server is awake and still slow with nobody online, something else is wrong.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">7. Choose the right server software</h2>
+        <p>For a plugin SMP, Paper is almost always faster than vanilla or Spigot and fixes many exploits. For modded packs, use the loader the pack requires (Forge or Fabric) and keep the pack's recommended RAM in mind. Our guide to <a href="/guides/paper-vs-spigot-vanilla/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Paper vs. Spigot vs. Vanilla</a> covers the differences, and the <a href="/guides/minecraft-ram-guide/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">RAM guide</a> helps you size your plan.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">8. When to add resources</h2>
+        <p>If you have lowered view distance, cleaned up plugins and entities, and CPU is still capped, the plan is the limit. Add RAM, CPU or disk with PLR from the Store: permanent upgrades stay on your account, weekly rentals are good for an event. On the 4 GB server the running rate is 2.44 PLR/hour (1.5 PLR/hour at the 2 GB reference).</p>
+        <p>Quick checklist: check TPS first, watch CPU/RAM with players online, lower simulation distance, remove the newest plugin, clear entity piles, avoid a huge pregen on 10 GB, then upgrade if CPU is still pegged.</p>
+      </section>
+
+      <section class="rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
+        <h2 class="text-lg font-semibold tracking-tight text-white">Create your free server</h2>
+        <p class="mt-2 text-sm leading-relaxed text-gray-400">Start with the 4 GiB default plan, add your plugins or pack, and watch live usage from the statistics page as your world grows.</p>
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+          <a href="https://console.pilaris.pro" class="inline-flex h-11 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-obsidian transition hover:bg-gray-200">Deploy a server</a>
+          <a href="/guides/" class="inline-flex h-11 items-center justify-center rounded-full border border-white/15 px-6 text-sm font-medium text-white transition hover:bg-white/10">All guides</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="border-t border-white/5 bg-obsidian">
+    <div class="mx-auto max-w-7xl px-6 py-10">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <img src="/assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto opacity-90" />
+          <p class="mt-3 text-xs text-gray-400">&copy; 2026 Pilaris. All rights reserved. Not affiliated with any of the games mentioned.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-400">
+          <a href="/guides/" class="text-white">Guides</a>
+          <a href="/about/" class="transition hover:text-white">About</a>
+          <a href="/contact/" class="transition hover:text-white">Contact</a>
+          <a href="/privacy/" class="transition hover:text-white">Privacy</a>
+          <a href="/terms/" class="transition hover:text-white">Terms</a>
+          <a href="/acceptable-use/" class="transition hover:text-white">Acceptable Use</a>
+          <a href="/" class="transition hover:text-white">Home</a>
+        </div>
+      </div>
+    </div>
+      <p class="mx-auto max-w-7xl px-6 pb-8 text-xs text-gray-500">
+        <button type="button" data-cookie-settings class="underline decoration-white/20 underline-offset-4 transition hover:text-white">Cookie settings</button>
+      </p>
+  </footer>
+  <aside id="cookie-banner" class="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-3xl rounded-2xl border border-white/15 bg-surface/95 p-5 text-sm text-gray-300 shadow-2xl backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:p-6" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
+    <h2 id="cookie-title" class="text-base font-semibold text-white">Cookies and advertising</h2>
+    <p id="cookie-desc" class="mt-2 leading-relaxed">We use essential storage to run this site. With your consent, we may also use cookies for advertising and measurement (including Google AdSense). Read our <a href="../../privacy/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Privacy Policy</a> and <a href="../../terms/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Terms</a>.</p>
+    <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+      <button type="button" data-cookie-choice="essential" class="inline-flex h-10 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10">Only essential</button>
+      <button type="button" data-cookie-choice="all" class="inline-flex h-10 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10">Accept all</button>
+    </div>
+  </aside>
+  <script src="../../assets/consent.js" defer></script>
+</body>
+</html>

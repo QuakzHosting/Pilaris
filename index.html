@@ -3,14 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Consent Mode v2 defaults: denied everywhere until the visitor chooses.
+       This must stay before every other script on the page. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+  </script>
+
   <title>Pilaris | Minecraft Server Hosting</title>
-  <meta name="description" content="Minecraft server hosting with a free 72-hour starter credit on 4 GB RAM, 10 GB Disk, and 150% CPU. Keep it running with PLR." />
+  <meta name="description" content="Minecraft server hosting with a one-time 72-hour starter credit per account on 4 GB RAM, 10 GB Disk, and 150% CPU. Keep it running with PLR from 1.5 PLR/hour." />
   <link rel="canonical" href="https://www.pilaris.pro/" />
   <meta property="og:url" content="https://www.pilaris.pro/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Pilaris | Free Minecraft Server Hosting" />
-  <meta property="og:description" content="Start a Minecraft server with 72 hours free on 4 GB RAM, 10 GB Disk, and 150% CPU. Renew and upgrade with PLR." />
-  <meta property="og:image" content="assets/pilaris-dashboard-all/shots/dashboard.png" />
+  <meta property="og:description" content="Start a Minecraft server with one-time 72 hours of starter credit on 4 GB RAM, 10 GB Disk, and 150% CPU. Renew and upgrade with PLR." />
+  <meta property="og:image" content="https://www.pilaris.pro/assets/pilaris-dashboard-all/shots/dashboard.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080A'/%3E%3Cpath d='M10 25V9.5l4.5-1.5V25H10Z' fill='%23fff'/%3E%3Cpath d='M18 25V5l4.5-1.5V25H18Z' fill='%23fff'/%3E%3C/svg%3E" />
 
@@ -36,30 +50,81 @@
         "name": "Pilaris",
         "url": "https://www.pilaris.pro/",
         "publisher": { "@id": "https://www.pilaris.pro/#organization" },
-        "description": "Minecraft server hosting with a free 72-hour starter credit on 4 GB RAM, 10 GB Disk, and 150% CPU."
+        "description": "Minecraft server hosting with a one-time 72-hour starter credit per account on 4 GB RAM, 10 GB Disk, and 150% CPU."
       }
     ]
   }
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-          },
-          colors: {
-            obsidian: '#07080A',
-            surface: '#0F1115',
-            ink: '#F9FAFB',
-          },
-        },
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I upload my existing world or modpack?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can upload existing world folders, plugin configs, or custom server jars using the built-in Web File Manager or via SFTP."
+        }
       },
-    };
+      {
+        "@type": "Question",
+        "name": "How does DDoS protection work for game traffic?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our website and panel are behind Cloudflare, which filters web traffic. The Minecraft game port does not have guaranteed always-on L3/L4/L7 mitigation: protection there is best-effort and not guaranteed, in line with the Terms (\"as available\")."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does server setup take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Servers usually start installing right away. A Paper server is normally ready in about a minute; Forge/Fabric modpacks and large worlds can take several minutes, and the first start can take longer while files are downloaded and the world is generated."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I switch games or upgrade RAM later?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can scale your server's RAM, CPU, and storage from the control panel as your player count or modpack grows, without losing your world data."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are backups included?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Backups are a self-service feature, not a guaranteed one. You can create a snapshot before risky changes and restore it from the Backups tab, but backup features and retention may change or be withdrawn, and no backup is guaranteed to be kept. Keep your own copies of anything important."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the 72-hour starter credit a repeating trial?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It is one-time 72 hours of running credit per account, not per server. Once used it does not come back, even if you delete the server; later servers start at zero until you top up PLR."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Discord sign-in ask to join a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sign-in needs only your Discord identity and email address. The extra server-join permission (guilds.join) is used only to add you to the official Pilaris Discord community server. You can leave it at any time without losing your Pilaris account."
+        }
+      }
+    ]
+  }
   </script>
+  <link rel="stylesheet" href="assets/site.css" />
+  <!-- AdSense activation (the single place to add it): after approval, put the
+       AdSense script here with your real publisher ID, e.g.
+       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+       Keep it below the Consent Mode default above. See README.md. -->
+
 
   <style>
     html { scroll-padding-top: 6rem; }
@@ -85,7 +150,7 @@
     <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1250px]" aria-hidden="true">
       <div class="absolute inset-0 bg-gradient-to-b from-[#182030] via-[#2E2633] to-[#07080A]"></div>
       <div class="absolute inset-x-0 bottom-0 top-[20%] bg-cover bg-center opacity-50"
-           style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2400&q=80'); -webkit-mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 30%, black 55%, rgba(0,0,0,0.6) 82%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 30%, black 55%, rgba(0,0,0,0.6) 82%, transparent 100%);"></div>
+           style="background-image:url('assets/hero-bg.jpg'); -webkit-mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 30%, black 55%, rgba(0,0,0,0.6) 82%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 30%, black 55%, rgba(0,0,0,0.6) 82%, transparent 100%);"></div>
       <div class="absolute inset-x-0 bottom-0 top-[20%] bg-gradient-to-b from-[#182030]/60 via-[#2E2633]/35 to-[#07080A]/95"></div>
       <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#07080A] via-[#07080A]/80 to-transparent"></div>
     </div>
@@ -110,12 +175,41 @@
         <div class="flex items-center gap-3">
           <div class="hidden items-center gap-5 md:flex">
             <a href="https://console.pilaris.pro" class="text-[13px] font-medium text-gray-300 transition hover:text-white">Console login</a>
-            <a href="https://console.pilaris.pro" class="rounded-full bg-white px-5 py-2 text-[13px] font-semibold text-obsidian transition hover:bg-gray-200">Deploy server</a>
+            <a href="https://console.pilaris.pro/servers/new" class="rounded-full bg-white px-5 py-2 text-[13px] font-semibold text-obsidian transition hover:bg-gray-200">Deploy server</a>
           </div>
 
           <button id="menuBtn" type="button" class="relative grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-            <span data-menu-icon class="absolute inset-0 grid place-items-center"><i data-lucide="menu" class="size-4" aria-hidden="true"></i></span>
-            <span data-close-icon class="absolute inset-0 hidden place-items-center"><i data-lucide="x" class="size-4" aria-hidden="true"></i></span>
+            <span data-menu-icon class="absolute inset-0 grid place-items-center"><svg
+  class="size-4 lucide lucide-menu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg></span>
+            <span data-close-icon class="absolute inset-0 hidden place-items-center"><svg
+  class="size-4 lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg></span>
           </button>
         </div>
       </div>
@@ -132,7 +226,7 @@
         </nav>
         <div class="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
           <a href="https://console.pilaris.pro" class="rounded-full border border-white/15 px-4 py-2.5 text-center text-sm font-medium text-white">Console login</a>
-          <a href="https://console.pilaris.pro" class="rounded-full bg-white px-4 py-2.5 text-center text-sm font-semibold text-obsidian">Deploy server</a>
+          <a href="https://console.pilaris.pro/servers/new" class="rounded-full bg-white px-4 py-2.5 text-center text-sm font-semibold text-obsidian">Deploy server</a>
         </div>
       </div>
     </header>
@@ -156,16 +250,46 @@
           </h1>
 
           <p class="mx-auto mt-5 max-w-2xl text-pretty text-center text-base leading-relaxed text-gray-300 sm:text-lg">
-            Start a Minecraft server with 72 hours of free starter credit (once per account) on 4 GB RAM, 10 GB Disk, and 150% CPU. Manage files, plugins, worlds, and backups from one console.
+Start a Minecraft server with one-time 72 hours of starter credit (once per account) on 4 GB RAM, 10 GB Disk, and 150% CPU. Manage files, plugins, worlds, and self-service backups from one console.
           </p>
 
           <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a href="https://console.pilaris.pro" class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-obsidian shadow-lg transition hover:bg-gray-200 active:scale-[0.98]">
+            <a href="https://console.pilaris.pro/servers/new" class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-obsidian shadow-lg transition hover:bg-gray-200 active:scale-[0.98]">
               Deploy a game server
-              <i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i>
+              <svg
+  class="size-4 lucide lucide-arrow-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
             </a>
             <a href="#panel" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/10">
-              <i data-lucide="layout-dashboard" class="size-4 text-gray-300" aria-hidden="true"></i>
+              <svg
+  class="size-4 text-gray-300 lucide lucide-layout-dashboard"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" />
+</svg>
               Tour the control panel
             </a>
           </div>
@@ -180,7 +304,21 @@
                   <span class="size-2.5 rounded-full bg-white/15"></span>
                 </div>
                 <div class="flex items-center gap-2 rounded-md border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-gray-400">
-                  <i data-lucide="lock" class="size-3 text-emerald-400" aria-hidden="true"></i>
+                  <svg
+  class="size-3 text-emerald-400 lucide lucide-lock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+</svg>
                   console.pilaris.pro
                 </div>
                 <div class="hidden items-center gap-1.5 text-xs text-gray-400 sm:flex">
@@ -206,12 +344,26 @@
               Built for Minecraft. More games coming soon.
             </h2>
             <p class="mt-4 text-base leading-relaxed text-gray-400">
-              Minecraft (Java &amp; Bedrock) is live today with 1-click modpacks and plugins. Additional titles are on the roadmap—select any card to preview.
+              Minecraft (Java &amp; Bedrock) is live today with 1-click plugins and mods. Additional titles are on the roadmap—select any card to preview.
             </p>
           </div>
-          <a href="https://console.pilaris.pro" class="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-white transition hover:text-gray-300">
+          <a href="https://console.pilaris.pro/servers/new" class="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-white transition hover:text-gray-300">
             View all games in console
-            <i data-lucide="arrow-up-right" class="size-4" aria-hidden="true"></i>
+            <svg
+  class="size-4 lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
           </a>
         </div>
 
@@ -303,14 +455,14 @@
               <div class="flex items-center justify-between gap-4">
                 <span id="gameBadge" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
                   <span class="size-1.5 rounded-full bg-emerald-400"></span>
-                  Instant Provisioning
+                  Quick setup
                 </span>
                 <span id="gameTag" class="font-mono text-xs text-gray-400">JAVA &amp; BEDROCK</span>
               </div>
 
               <h3 id="gameTitle" class="mt-5 font-serif text-3xl text-white sm:text-4xl">Minecraft</h3>
               <p id="gameDesc" class="mt-3 text-sm leading-relaxed text-gray-300">
-                Run vanilla SMPs, high-player Paper networks, or heavy Forge and Fabric modpacks without TPS drops. Switch server editions, install plugins and mods from the panel, and manage worlds directly from the panel.
+                Run vanilla SMPs, high-player Paper networks, or heavy Forge and Fabric modpacks without TPS drops. Choose your server edition, install plugins and mods from the panel, and manage worlds directly from the panel.
               </p>
 
               <div class="mt-6 space-y-3 border-t border-white/10 pt-6">
@@ -330,9 +482,23 @@
             </div>
 
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a id="gameCta" href="https://console.pilaris.pro" class="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-obsidian transition hover:bg-gray-200">
+              <a id="gameCta" href="https://console.pilaris.pro/servers/new" class="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-obsidian transition hover:bg-gray-200">
                 Deploy Minecraft Server
-                <i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i>
+                <svg
+  class="size-4 lucide lucide-arrow-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
               </a>
               <a href="#panel" class="inline-flex items-center justify-center rounded-full border border-white/15 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/5">
                 See panel
@@ -378,7 +544,21 @@
                 <span id="panelPath" class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-xs text-gray-400">/dashboard</span>
                 <a href="https://console.pilaris.pro" class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white transition hover:bg-white/10">
                   Open Console
-                  <i data-lucide="arrow-up-right" class="size-3.5" aria-hidden="true"></i>
+                  <svg
+  class="size-3.5 lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
                 </a>
               </div>
             </div>
@@ -410,15 +590,33 @@
           <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
             <div>
               <div class="flex size-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white">
-                <i data-lucide="package-plus" class="size-5" aria-hidden="true"></i>
+                <svg
+  class="size-5 lucide lucide-package-plus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M12 22V12" />
+  <path d="M16 17h6" />
+  <path d="M19 14v6" />
+  <path d="M21 10.535V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" />
+</svg>
               </div>
-              <h3 class="mt-5 text-lg font-semibold text-white">One-click Modpacks &amp; Plugins</h3>
+              <h3 class="mt-5 text-lg font-semibold text-white">One-click Plugins &amp; Mods</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-400">
-                Browse and install plugins, datapacks, and modpacks directly inside the panel. Automatic dependency resolution keeps your server booting cleanly after updates.
+                Browse and install plugins from Spigot or Modrinth, and mods from Modrinth, directly inside the panel, then restart the server to load them.
               </p>
             </div>
             <div class="mt-6 overflow-hidden rounded-xl border border-white/10">
-              <img src="assets/pilaris-dashboard-all/shots/plugins.png" alt="Pilaris Plugins and Modpacks Manager" class="block w-full object-cover object-top" />
+              <img src="assets/pilaris-dashboard-all/shots/plugins.png" alt="Pilaris Plugins and Mods Manager" class="block w-full object-cover object-top" />
             </div>
           </div>
 
@@ -426,7 +624,22 @@
           <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
             <div>
               <div class="flex size-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white">
-                <i data-lucide="folder-code" class="size-5" aria-hidden="true"></i>
+                <svg
+  class="size-5 lucide lucide-folder-code"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M10 10.5 8 13l2 2.5" />
+  <path d="m14 10.5 2 2.5-2 2.5" />
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z" />
+</svg>
               </div>
               <h3 class="mt-5 text-lg font-semibold text-white">Web File Manager &amp; Config Editor</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-400">
@@ -442,7 +655,22 @@
           <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
             <div>
               <div class="flex size-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white">
-                <i data-lucide="globe" class="size-5" aria-hidden="true"></i>
+                <svg
+  class="size-5 lucide lucide-globe"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" />
+</svg>
               </div>
               <h3 class="mt-5 text-lg font-semibold text-white">Dedicated World Management</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-400">
@@ -458,11 +686,26 @@
           <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
             <div>
               <div class="flex size-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white">
-                <i data-lucide="history" class="size-5" aria-hidden="true"></i>
+                <svg
+  class="size-5 lucide lucide-history"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+  <path d="M12 7v5l4 2" />
+</svg>
               </div>
               <h3 class="mt-5 text-lg font-semibold text-white">Backups</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-400">
-                Create a backup snapshot before mod updates or major changes, and restore it from the Backups tab. Backups are best-effort, not guaranteed, so keep your own copy of important worlds.
+                Create a backup before plugin or mod updates, big builds, or major community events. Restore your entire server state from the Backups tab if anything breaks. Backups are self-service and not guaranteed - keep your own copies of important worlds.
               </p>
             </div>
             <div class="mt-6 overflow-hidden rounded-xl border border-white/10">
@@ -476,8 +719,8 @@
           <div class="flex gap-4">
             <span class="flex size-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs font-medium text-white tabular-nums">1</span>
             <div>
-              <h3 class="text-sm font-semibold text-white">Pick your game &amp; location</h3>
-              <p class="mt-1 text-xs leading-relaxed text-gray-400">Choose your title, server location (currently Stockholm), and RAM/CPU allocation in the Create wizard.</p>
+              <h3 class="text-sm font-semibold text-white">Pick your game &amp; plan</h3>
+              <p class="mt-1 text-xs leading-relaxed text-gray-400">Choose your title, plan and RAM/CPU allocation in the Create wizard. Servers are deployed to Stockholm, Sweden (our only location).</p>
             </div>
           </div>
           <div class="flex gap-4">
@@ -501,10 +744,10 @@
       <section id="plc-economy" class="mx-auto max-w-7xl px-6 py-20 sm:py-28">
         <div class="max-w-2xl">
           <h2 class="font-serif text-4xl tracking-tight text-white sm:text-5xl">
-            72 hours free. Keep it running with PLR.
+            One-time 72 hours free. Keep it running with PLR.
           </h2>
           <p class="mt-4 text-base leading-relaxed text-gray-400">
-            Your first server gets 72 hours of starter running credit (once per account), no credit card required. After that, the server runs on <strong class="font-semibold text-white">PLR</strong>, which you earn from optional offers inside the console. The reference running rate is 1.5 PLR per hour; an Eco Sleeping or powered-off server pays 0.15 PLR per hour.
+            Every new account gets a one-time 72 hours of starter running credit, no credit card required; once used it does not come back, even if you delete the server. After that, the server runs on <strong class="font-semibold text-white">PLR</strong>, which you earn from optional offers inside the console. Running credit starts at 1.5 PLR/hour for the 2 GB reference server (2 GB RAM, 100% CPU, 10 GB disk); the default 4 GB server (4 GB RAM, 150% CPU, 10 GB disk) costs 2.44 PLR/hour. The console shows the exact hourly price for your server.
           </p>
         </div>
 
@@ -514,7 +757,7 @@
             <div>
               <div class="flex items-center justify-between">
                 <span class="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">Starter credit</span>
-                <span class="font-mono text-xs text-gray-400">72h starter credit, then PLR</span>
+                <span class="font-mono text-xs text-gray-400">one-time 72h, then PLR</span>
               </div>
               <h3 class="mt-5 font-serif text-3xl text-white">Base Game Server</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-400">
@@ -538,27 +781,96 @@
 
               <ul class="mt-6 space-y-2.5 text-sm text-gray-300">
                 <li class="flex items-center gap-2.5">
-                  <i data-lucide="check" class="size-4 shrink-0 text-emerald-400" aria-hidden="true"></i>
+                  <svg
+  class="size-4 shrink-0 text-emerald-400 lucide lucide-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M20 6 9 17l-5-5" />
+</svg>
                   Full Web File Manager, SFTP &amp; Live Console
                 </li>
                 <li class="flex items-center gap-2.5">
-                  <i data-lucide="check" class="size-4 shrink-0 text-emerald-400" aria-hidden="true"></i>
-                  1-Click Plugins &amp; Worlds, Plus Backup Tools
+                  <svg
+  class="size-4 shrink-0 text-emerald-400 lucide lucide-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M20 6 9 17l-5-5" />
+</svg>
+                  1-Click Plugins, Worlds &amp; Backups <span class="text-gray-500">(self-service; not guaranteed - keep your own copies)</span>
                 </li>
                 <li class="flex items-center gap-2.5">
-                  <i data-lucide="check" class="size-4 shrink-0 text-emerald-400" aria-hidden="true"></i>
-                  Always-on Game-Aware DDoS Protection
+                  <svg
+  class="size-4 shrink-0 text-emerald-400 lucide lucide-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M20 6 9 17l-5-5" />
+</svg>
+                  Hosted on Oracle Cloud infrastructure
                 </li>
                 <li class="flex items-center gap-2.5">
-                  <i data-lucide="refresh-cw" class="size-4 shrink-0 text-emerald-400" aria-hidden="true"></i>
-                  72 hours of starter credit for your first server (once per account). After that, renew with PLR (top up any amount, up to 30 days stacked)
+                  <svg
+  class="size-4 shrink-0 text-emerald-400 lucide lucide-refresh-cw"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" />
+</svg>
+                  One-time 72 hours of starter credit per account. After that, renew with PLR: top up any amount and stack up to 30 days; presets are 1, 3 and 7 days
                 </li>
               </ul>
             </div>
 
-            <a href="https://console.pilaris.pro" class="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-obsidian transition hover:bg-gray-200">
+            <a href="https://console.pilaris.pro/servers/new" class="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-obsidian transition hover:bg-gray-200">
               Start Free Server
-              <i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i>
+              <svg
+  class="size-4 lucide lucide-arrow-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
             </a>
           </div>
 
@@ -579,7 +891,7 @@
               <div id="plcModeBox" class="mt-6 rounded-xl border border-white/10 bg-obsidian p-5">
                 <h4 id="plcModeTitle" class="text-sm font-semibold text-white">Permanent Resource Upgrades</h4>
                 <p id="plcModeDesc" class="mt-1.5 text-sm leading-relaxed text-gray-400">
-                  Spend PLR once to permanently increase your server's RAM, disk space, or CPU allocation. Your upgraded specs stay on your account forever.
+                  Spend PLR once to permanently add RAM, disk space, or CPU to your account's resource pool. The extra resources are account-wide, not tied to one server: they stay with your account and are not lost when you delete a server, so any server you create can use them.
                 </p>
               </div>
 
@@ -587,7 +899,22 @@
               <div class="mt-3 grid gap-4 sm:grid-cols-2">
                 <div class="rounded-xl border border-white/10 bg-obsidian p-4">
                   <div class="flex items-center gap-2.5">
-                    <i data-lucide="link" class="size-4 text-emerald-400" aria-hidden="true"></i>
+                    <svg
+  class="size-4 text-emerald-400 lucide lucide-link"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
+  <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
+  <path d="m9 15 6-6" />
+</svg>
                     <span class="text-sm font-semibold text-white">Shortlinks</span>
                   </div>
                   <p class="mt-2 text-xs leading-relaxed text-gray-400">
@@ -597,7 +924,25 @@
 
                 <div class="rounded-xl border border-white/10 bg-obsidian p-4">
                   <div class="flex items-center gap-2.5">
-                    <i data-lucide="trophy" class="size-4 text-amber-400" aria-hidden="true"></i>
+                    <svg
+  class="size-4 text-amber-400 lucide lucide-trophy"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+  <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+  <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
+  <path d="M4 22h16" />
+  <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+  <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
+</svg>
                     <span class="text-sm font-semibold text-white">Offerwall Quests</span>
                   </div>
                   <p class="mt-2 text-xs leading-relaxed text-gray-400">
@@ -609,7 +954,7 @@
 
             <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-5 text-xs text-gray-400">
               <span>Manage your PLR balance in the Store tab</span>
-              <a href="https://console.pilaris.pro" class="font-medium text-white transition hover:text-gray-300">Open Store &rarr;</a>
+              <a href="https://console.pilaris.pro/store" class="font-medium text-white transition hover:text-gray-300">Open Store &rarr;</a>
             </div>
           </div>
         </div>
@@ -623,7 +968,7 @@
               How free hosting works on Pilaris.
             </h2>
             <p class="mt-4 text-base leading-relaxed text-gray-400">
-              No credit card. Your first server gets 72 hours on us (once per account). After that, keep the server online with PLR from the console, and upgrade whenever your world needs more power.
+              No credit card. Your first 72 hours are on us - one-time starter credit per account. After that, keep the server online with PLR from the console (from 1.5 PLR/hour; 2.44 PLR/hour on the default 4 GB server), and upgrade whenever your world needs more power.
             </p>
           </div>
 
@@ -640,7 +985,7 @@
               <span class="inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs font-semibold text-white tabular-nums">02</span>
               <h3 class="mt-4 text-base font-semibold text-white">Fund your server with PLR</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-400">
-                After the 72 starter hours, PLR covers running time and upgrades. Earn PLR from optional shortlinks and offers in the console. A server naps after 15 minutes with no players and pays the lower resting rate (0.15 PLR per hour).
+                After the one-time 72 starter hours, PLR covers running time and upgrades. Running credit is 1.5 PLR/hour at the 2 GB reference and 2.44 PLR/hour on the default 4 GB server; the console shows your exact rate. Earn PLR from optional shortlinks and offers in the console. A server naps after 15 minutes with no players to save your balance, and wakes when a player joins (usually within about 45 seconds).
               </p>
             </div>
 
@@ -654,9 +999,9 @@
 
             <div class="rounded-2xl border border-white/10 bg-obsidian p-6">
               <span class="inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs font-semibold text-white tabular-nums">04</span>
-              <h3 class="mt-4 text-base font-semibold text-white">Rent or upgrade forever</h3>
+              <h3 class="mt-4 text-base font-semibold text-white">Rent or upgrade permanently</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-400">
-                Spend PLR to <span class="text-white">rent weekly boosts</span> for events or <span class="text-white">permanently upgrade</span> your RAM, Disk, and CPU.
+                Spend PLR to <span class="text-white">rent weekly boosts</span> for events or <span class="text-white">permanently add</span> RAM, Disk, and CPU to your account.
               </p>
             </div>
           </div>
@@ -667,7 +1012,7 @@
       <section id="compare" class="mx-auto max-w-7xl px-6 py-20 sm:py-28">
         <div class="max-w-2xl">
           <h2 class="font-serif text-4xl tracking-tight text-white sm:text-5xl">
-            72 hours free out of the box. Expandable with PLR.
+            One-time 72 hours free out of the box. Expandable with PLR.
           </h2>
           <p class="mt-4 text-base leading-relaxed text-gray-400">
             Every server includes the full Pilaris control panel. Use PLR when you want longer renewal windows or extra compute.
@@ -706,14 +1051,15 @@
                   <td class="px-6 py-4 text-white">Top up any amount (up to 30 days stacked)</td>
                 </tr>
                 <tr>
-                  <td class="px-6 py-4 font-medium text-white">Control Panel, SFTP &amp; Backup Tools</td>
-                  <td class="px-6 py-4 text-emerald-400">Included</td>
-                  <td class="px-6 py-4 text-emerald-400">Included</td>
+                  <td class="px-6 py-4 font-medium text-white">Control Panel, SFTP &amp; Backups</td>
+                  <td class="px-6 py-4 text-emerald-400">Included (self-service)</td>
+                  <td class="px-6 py-4 text-emerald-400">Included (self-service)</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
+        <p class="mt-3 max-w-2xl text-xs leading-relaxed text-gray-400">Backups are a self-service feature and are not guaranteed. Keep your own copies of important worlds and data.</p>
       </section>
 
       <!-- ============ INTERACTIVE SERVER SIZING ESTIMATOR ============ -->
@@ -728,11 +1074,27 @@
             </p>
             <div class="mt-6 rounded-xl border border-white/10 bg-surface p-4">
               <div class="flex items-start gap-3">
-                <i data-lucide="coins" class="mt-0.5 size-5 shrink-0 text-gray-300" aria-hidden="true"></i>
+                <svg
+  class="mt-0.5 size-5 shrink-0 text-gray-300 lucide lucide-coins"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" />
+  <path d="M15 6h1v4" />
+  <path d="m6.134 14.768.866-.5 2 3.464" />
+  <circle cx="16" cy="8" r="6" />
+</svg>
                 <div>
                   <h3 class="text-sm font-semibold text-white">Flexible Pilaris Credits</h3>
                   <p class="mt-1 text-xs leading-relaxed text-gray-400">
-                    Top up credits in the Store tab, scale RAM or storage up and down as your community grows, and never pay for idle servers you aren't running.
+                    Top up credits in the Store tab, add RAM or storage as your community grows, and pay the much lower resting rate while a server is asleep.
                   </p>
                 </div>
               </div>
@@ -777,11 +1139,66 @@
 
             <div class="mt-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
               <p id="estNote" class="text-xs text-gray-400">Fits comfortably on the Free Starter tier (4 GB RAM · 10 GB Disk · 150% CPU).</p>
-              <a href="https://console.pilaris.pro" class="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-gray-200">
+              <a href="https://console.pilaris.pro/servers/new" class="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-gray-200">
                 Launch in Console
-                <i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i>
+                <svg
+  class="size-4 lucide lucide-arrow-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GUIDES ============ -->
+      <section id="guides" class="border-t border-white/10 py-20 sm:py-28">
+        <div class="mx-auto max-w-7xl px-6">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-gray-500">Guides</p>
+              <h2 class="mt-3 font-serif text-4xl tracking-tight text-white sm:text-5xl">Learn before you launch.</h2>
+              <p class="mt-4 max-w-xl text-base text-gray-400">Practical, honest walkthroughs for running a small Minecraft server - no filler.</p>
+            </div>
+            <a href="guides/" class="text-sm font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">All guides →</a>
+          </div>
+
+          <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <a href="guides/free-minecraft-server/" class="group flex flex-col rounded-2xl border border-white/10 bg-surface p-6 transition hover:border-white/25">
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-gray-500">Getting started</p>
+              <h3 class="mt-3 text-lg font-semibold tracking-tight text-white">Get a free Minecraft server</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-gray-400">72-hour starter credit, first login, and keeping it online with PLR.</p>
+              <span class="mt-5 text-sm font-medium text-white">Read the guide →</span>
+            </a>
+            <a href="guides/minecraft-server-lag/" class="group flex flex-col rounded-2xl border border-white/10 bg-surface p-6 transition hover:border-white/25">
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-gray-500">Performance</p>
+              <h3 class="mt-3 text-lg font-semibold tracking-tight text-white">Fix Minecraft server lag</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-gray-400">TPS, RAM, view distance, heavy plugins and pregen warnings.</p>
+              <span class="mt-5 text-sm font-medium text-white">Read the guide →</span>
+            </a>
+            <a href="guides/minecraft-server-security/" class="group flex flex-col rounded-2xl border border-white/10 bg-surface p-6 transition hover:border-white/25">
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-gray-500">Administration</p>
+              <h3 class="mt-3 text-lg font-semibold tracking-tight text-white">Keep your server safe</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-gray-400">Whitelist, ops, safe plugins, credentials and backups.</p>
+              <span class="mt-5 text-sm font-medium text-white">Read the guide →</span>
+            </a>
+            <a href="guides/minecraft-mods-neoforge-forge-fabric/" class="group flex flex-col rounded-2xl border border-white/10 bg-surface p-6 transition hover:border-white/25">
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-gray-500">Mods</p>
+              <h3 class="mt-3 text-lg font-semibold tracking-tight text-white">Pick a mod loader</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-gray-400">Forge, Fabric or NeoForge - and how mods work here.</p>
+              <span class="mt-5 text-sm font-medium text-white">Read the guide →</span>
+            </a>
           </div>
         </div>
       </section>
@@ -800,7 +1217,20 @@
             <details class="group py-5" open>
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white">
                 Can I upload my existing world or modpack?
-                <i data-lucide="chevron-down" class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180" aria-hidden="true"></i>
+                <svg
+  class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180 lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="m6 9 6 6 6-6" />
+</svg>
               </summary>
               <p class="mt-3 text-sm leading-relaxed text-gray-400">
                 Yes. You can upload existing world folders, plugin configs, or custom server jars using the built-in Web File Manager or via SFTP.
@@ -810,17 +1240,66 @@
             <details class="group py-5">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white">
                 How does DDoS protection work for game traffic?
-                <i data-lucide="chevron-down" class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180" aria-hidden="true"></i>
+                <svg
+  class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180 lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="m6 9 6 6 6-6" />
+</svg>
               </summary>
               <p class="mt-3 text-sm leading-relaxed text-gray-400">
-                Every node includes always-on L3/L4/L7 mitigation tuned for UDP game protocols and query ports, filtering malicious floods without adding noticeable latency for players.
+                Our website and panel are behind Cloudflare, which filters web traffic. The Minecraft game port does not have guaranteed always-on L3/L4/L7 mitigation: protection there is best-effort and not guaranteed, in line with the Terms (&quot;as available&quot;).
+              </p>
+            </details>
+
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white">
+                How long does server setup take?
+                <svg
+  class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180 lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="m6 9 6 6 6-6" />
+</svg>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-gray-400">
+                Servers usually start installing right away. A Paper server is normally ready in about a minute; Forge/Fabric modpacks and large worlds can take several minutes, and the first start can take longer while files are downloaded and the world is generated.
               </p>
             </details>
 
             <details class="group py-5">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white">
                 Can I switch games or upgrade RAM later?
-                <i data-lucide="chevron-down" class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180" aria-hidden="true"></i>
+                <svg
+  class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180 lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="m6 9 6 6 6-6" />
+</svg>
               </summary>
               <p class="mt-3 text-sm leading-relaxed text-gray-400">
                 Yes. You can scale your server's RAM, CPU, and storage from the control panel as your player count or modpack grows, without losing your world data.
@@ -830,10 +1309,69 @@
             <details class="group py-5">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white">
                 Are backups included?
-                <i data-lucide="chevron-down" class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180" aria-hidden="true"></i>
+                <svg
+  class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180 lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="m6 9 6 6 6-6" />
+</svg>
               </summary>
               <p class="mt-3 text-sm leading-relaxed text-gray-400">
-                Yes. You can create a backup snapshot before risky updates and restore it from the Backups tab. Backups are best-effort and not guaranteed, so keep your own copies of important worlds.
+                Backups are a self-service feature, not a guaranteed one. You can create a snapshot before risky changes and restore it from the Backups tab, but backup features and retention may change or be withdrawn, and no backup is guaranteed to be kept. Keep your own copies of anything important.
+              </p>
+            </details>
+
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white">
+                Is the 72-hour starter credit a repeating trial?
+                <svg
+  class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180 lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="m6 9 6 6 6-6" />
+</svg>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-gray-400">
+                No. It is one-time 72 hours of running credit per account, not per server. Once used it does not come back, even if you delete the server; later servers start at zero until you top up PLR.
+              </p>
+            </details>
+
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white">
+                Why does Discord sign-in ask to join a server?
+                <svg
+  class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180 lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="m6 9 6 6 6-6" />
+</svg>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-gray-400">
+                Sign-in needs only your Discord identity and email address. The extra server-join permission (<code class="font-mono text-xs">guilds.join</code>) is used only to add you to the official Pilaris Discord community server. You can leave it at any time without losing your Pilaris account.
               </p>
             </details>
           </div>
@@ -847,12 +1385,26 @@
             Ready to launch your next world?
           </h2>
           <p class="mx-auto mt-4 max-w-xl text-base text-gray-400">
-            Open the Pilaris Console, pick your game, and have your server online in seconds.
+            Open the Pilaris Console and pick your game. Most Paper servers are ready in about a minute; modpacks can take several minutes.
           </p>
           <div class="mt-8 flex justify-center">
             <a href="https://console.pilaris.pro" class="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-obsidian shadow-lg transition hover:bg-gray-200">
               Open Pilaris Console
-              <i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i>
+              <svg
+  class="size-4 lucide lucide-arrow-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ aria-hidden="true">
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
             </a>
           </div>
         </div>
@@ -869,7 +1421,7 @@
             <img src="assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto" />
           </a>
           <p class="mt-3 max-w-xs text-xs leading-relaxed text-gray-400">
-            Free Minecraft hosting with a unified control panel and backup tools.
+            Free Minecraft hosting with self-service backups and a unified control panel.
           </p>
         </div>
 
@@ -894,11 +1446,12 @@
         &copy; <span id="year"></span> Pilaris. All rights reserved.
       </div>
     </div>
+      <p class="mx-auto max-w-7xl px-6 pb-8 text-xs text-gray-500">
+        <button type="button" data-cookie-settings class="underline decoration-white/20 underline-offset-4 transition hover:text-white">Cookie settings</button>
+      </p>
   </footer>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
   <script>
-    lucide.createIcons();
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // Mobile menu toggle
@@ -918,7 +1471,7 @@
       minecraft: {
         title: 'Minecraft',
         tag: 'JAVA & BEDROCK',
-        desc: 'Run vanilla SMPs, high-player Paper networks, or heavy Forge and Fabric modpacks without TPS drops. Switch server editions, install plugins and mods from the panel, and manage worlds directly from the panel.',
+        desc: 'Run vanilla SMPs, high-player Paper networks, or heavy Forge and Fabric modpacks without TPS drops. Choose your server edition, install plugins and mods from the panel, and manage worlds directly from the panel.',
         loaders: 'Paper, Spigot, Vanilla, Forge, Fabric, Bedrock',
         ram: '4 GB starter, upgradeable',
         mods: 'Modrinth, Spigot',
@@ -999,7 +1552,7 @@
       document.getElementById('gameMods').textContent = data.mods;
       const ctaEl = document.getElementById('gameCta');
       ctaEl.firstChild.textContent = data.cta + ' ';
-      ctaEl.href = data.href || 'https://console.pilaris.pro';
+      ctaEl.href = data.href || 'https://console.pilaris.pro/servers/new';
     }
     gameCards.forEach((card, idx) => {
       card.addEventListener('click', () => selectGame(card));
@@ -1034,7 +1587,7 @@
       },
       create: {
         title: 'Create Server',
-        desc: 'Pick your game, location, and resource allocation to deploy a new server in seconds.',
+        desc: 'Pick your game, resources, and the Stockholm location to deploy a new server. A Paper server is usually ready in about a minute; modpacks can take several minutes.',
         path: '/servers/create',
         src: 'assets/pilaris-dashboard-all/shots/create.png'
       },
@@ -1052,7 +1605,7 @@
       },
       plugins: {
         title: 'Plugins & Modpacks',
-        desc: 'Search and install plugins or modpacks with one click directly onto your server.',
+        desc: 'Search and install plugins or mods with one click directly onto your server.',
         path: '/servers/plugins',
         src: 'assets/pilaris-dashboard-all/shots/plugins.png'
       },
@@ -1064,7 +1617,7 @@
       },
       backups: {
         title: 'Backups',
-        desc: 'Create a backup snapshot before risky changes and restore it from the Backups tab.',
+        desc: 'Create a backup snapshot before risky changes and restore it with 1-click rollback. Self-service and not guaranteed - keep your own copies.',
         path: '/servers/backups',
         src: 'assets/pilaris-dashboard-all/shots/backups.png'
       },
@@ -1125,7 +1678,7 @@
       plcPermBtn.className = 'rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-obsidian transition';
       plcRentBtn.className = 'rounded-full px-4 py-1.5 text-xs font-medium text-gray-300 transition hover:text-white';
       plcModeTitle.textContent = 'Permanent Resource Upgrades';
-      plcModeDesc.textContent = 'Spend PLR once to permanently increase your server\'s RAM, disk space, or CPU allocation. Your upgraded specs stay on your account forever.';
+      plcModeDesc.textContent = 'Spend PLR once to permanently add RAM, disk space, or CPU to your account\'s resource pool. The extra resources are account-wide, not tied to one server: they stay with your account and are not lost when you delete a server, so any server you create can use them.';
     });
 
     plcRentBtn.addEventListener('click', () => {
@@ -1134,7 +1687,7 @@
       plcRentBtn.className = 'rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-obsidian transition';
       plcPermBtn.className = 'rounded-full px-4 py-1.5 text-xs font-medium text-gray-300 transition hover:text-white';
       plcModeTitle.textContent = 'Weekly Resource Rentals';
-      plcModeDesc.textContent = 'Rent extra RAM, Disk, or CPU for 7 days at a time using PLR—ideal for weekend modpack events, Rust wipes, or temporary player spikes.';
+      plcModeDesc.textContent = 'Rent extra RAM, Disk, or CPU for 7 days at a time using PLR—ideal for weekend modpack events or temporary player spikes.';
     });
 
     // Server Sizing Estimator (centered on Free Starter: 4 GB RAM, 10 GB Disk, 150% CPU)
@@ -1168,5 +1721,14 @@
     estGame.addEventListener('change', updateEstimator);
     estPlayers.addEventListener('change', updateEstimator);
   </script>
+  <aside id="cookie-banner" class="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-3xl rounded-2xl border border-white/15 bg-surface/95 p-5 text-sm text-gray-300 shadow-2xl backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:p-6" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
+    <h2 id="cookie-title" class="text-base font-semibold text-white">Cookies and advertising</h2>
+    <p id="cookie-desc" class="mt-2 leading-relaxed">We use essential storage to run this site. With your consent, we may also use cookies for advertising and measurement (including Google AdSense). Read our <a href="privacy/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Privacy Policy</a> and <a href="terms/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Terms</a>.</p>
+    <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+      <button type="button" data-cookie-choice="essential" class="inline-flex h-10 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10">Only essential</button>
+      <button type="button" data-cookie-choice="all" class="inline-flex h-10 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10">Accept all</button>
+    </div>
+  </aside>
+  <script src="assets/consent.js" defer></script>
 </body>
 </html>

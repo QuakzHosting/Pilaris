@@ -3,6 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Consent Mode v2 defaults: denied everywhere until the visitor chooses.
+       This must stay before every other script on the page. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+  </script>
+
   <title>Terms of Service | Pilaris</title>
   <meta name="description" content="Terms of Service for Pilaris, a free game server hosting platform." />
   <link rel="canonical" href="https://www.pilaris.pro/terms/" />
@@ -12,21 +26,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-          },
-          colors: { obsidian: '#07080A', surface: '#0F1115', ink: '#F9FAFB' }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="../assets/site.css" />
+  <!-- AdSense activation (the single place to add it): after approval, put the
+       AdSense script here with your real publisher ID, e.g.
+       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+       Keep it below the Consent Mode default above. See README.md. -->
+
   <style>
     html { scroll-padding-top: 6rem; }
     ::selection { background: #F9FAFB; color: #07080A; }
@@ -108,7 +113,8 @@
               <h2 class="text-xl font-semibold tracking-tight text-white">3. Free hosting, credits, and offerwalls</h2>
               <p>Pilaris provides game server hosting on a free, credit-based model. Credits may be earned by completing offers through third-party offerwalls (such as Bitcotasks) or other methods we make available. Credits have no cash value, are not legal tender, are non-refundable, and may not be sold, transferred, or exchanged except as expressly permitted by us.</p>
               <p>Offerwalls and offers are operated by third parties and are subject to their own terms and privacy practices. We do not control offer availability, completion requirements, or payout timing, and we are not responsible for third-party offers. We may adjust credit values, earning rates, server resource costs, or availability of earning methods at any time.</p>
-              <p>Server availability, resource allocations, and included features (such as backups or DDoS protection) are provided on an "as available" basis and may vary by node, location, or demand. We may impose limits to maintain service stability and fair use.</p>
+              <p>Server availability, resource allocations, and included features (such as backups or DDoS protection) are provided on an "as available" basis and may vary by demand, maintenance, or node capacity. We may impose limits to maintain service stability and fair use.</p>
+              <p>Starter credit is a one-time promotional grant per account. It is not restored when a server is deleted or recreated.</p>
             </section>
 
             <section class="space-y-3 border-t border-white/10 pt-8">
@@ -124,7 +130,7 @@
 
             <section class="space-y-3 border-t border-white/10 pt-8">
               <h2 class="text-xl font-semibold tracking-tight text-white">6. Backups, data loss, and availability</h2>
-              <p>While we may provide backup or snapshot features, backups are not guaranteed. You are responsible for maintaining your own copies of important data. The Services may experience downtime, maintenance, hardware failure, network issues, attacks, or data loss. We do not guarantee uninterrupted or error-free operation.</p>
+              <p>While we may provide backup or snapshot features, backups are not guaranteed: backup features and retention may change or be withdrawn at any time, and we do not guarantee that any backup will be kept. You are responsible for maintaining your own copies of important data. The Services may experience downtime, maintenance, hardware failure, network issues, attacks, or data loss. The Services are provided on a best-effort basis, and we do not guarantee uptime, availability, or uninterrupted or error-free operation.</p>
             </section>
 
             <section class="space-y-3 border-t border-white/10 pt-8">
@@ -190,6 +196,18 @@
         </div>
       </div>
     </div>
+      <p class="mx-auto max-w-7xl px-6 pb-8 text-xs text-gray-500">
+        <button type="button" data-cookie-settings class="underline decoration-white/20 underline-offset-4 transition hover:text-white">Cookie settings</button>
+      </p>
   </footer>
+  <aside id="cookie-banner" class="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-3xl rounded-2xl border border-white/15 bg-surface/95 p-5 text-sm text-gray-300 shadow-2xl backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:p-6" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
+    <h2 id="cookie-title" class="text-base font-semibold text-white">Cookies and advertising</h2>
+    <p id="cookie-desc" class="mt-2 leading-relaxed">We use essential storage to run this site. With your consent, we may also use cookies for advertising and measurement (including Google AdSense). Read our <a href="../privacy/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Privacy Policy</a> and <a href="../terms/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Terms</a>.</p>
+    <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+      <button type="button" data-cookie-choice="essential" class="inline-flex h-10 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10">Only essential</button>
+      <button type="button" data-cookie-choice="all" class="inline-flex h-10 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10">Accept all</button>
+    </div>
+  </aside>
+  <script src="../assets/consent.js" defer></script>
 </body>
 </html>

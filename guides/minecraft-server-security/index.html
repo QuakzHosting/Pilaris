@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Consent Mode v2 defaults: denied everywhere until the visitor chooses.
+       This must stay before every other script on the page. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+  </script>
+
+  <title>How to Keep Your Minecraft Server Secure | Pilaris Guides</title>
+  <meta name="description" content="Secure a small Minecraft server: whitelist, online-mode, operator discipline, safe plugins, backups, and what to do if your console or SFTP access is compromised." />
+  <link rel="canonical" href="https://www.pilaris.pro/guides/minecraft-server-security/" />
+  <meta property="og:url" content="https://www.pilaris.pro/guides/minecraft-server-security/" />
+  <meta property="og:title" content="How to Keep Your Minecraft Server Secure | Pilaris" />
+  <meta property="og:description" content="Secure a small Minecraft server: whitelist, online-mode, operator discipline, safe plugins, backups, and what to do if your console or SFTP access is compromised." />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080A'/%3E%3Cpath d='M10 25V9.5l4.5-1.5V25H10Z' fill='%23fff'/%3E%3Cpath d='M18 25V5l4.5-1.5V25H18Z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <!-- AdSense activation (the single place to add it): after approval, put the
+       AdSense script here with your real publisher ID, e.g.
+       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+       Keep it below the Consent Mode default above. See README.md. -->
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"How to Keep Your Minecraft Server Secure","description":"Secure a small Minecraft server: whitelist, online-mode, operator discipline, safe plugins, backups, and what to do if your console or SFTP access is compromised.","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Organization","name":"Pilaris","url":"https://www.pilaris.pro/"},"publisher":{"@type":"Organization","name":"Pilaris","url":"https://www.pilaris.pro/","logo":{"@type":"ImageObject","url":"https://www.pilaris.pro/assets/pilaris-wordmark.png"}},"mainEntityOfPage":"https://www.pilaris.pro/guides/minecraft-server-security/"}
+  </script>
+  <style>
+    html { scroll-padding-top: 6rem; }
+    ::selection { background: #F9FAFB; color: #07080A; }
+  </style>
+</head>
+<body class="overflow-x-hidden bg-obsidian font-sans text-ink antialiased">
+  <div class="relative isolate overflow-hidden border-b border-white/5">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#182030] via-[#171922] to-obsidian"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.08),transparent_55%)]"></div>
+    </div>
+    <header class="relative z-40">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5">
+        <a href="/" class="flex shrink-0 items-center" aria-label="Pilaris home">
+          <img src="/assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto sm:h-7" />
+        </a>
+        <nav class="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-2 backdrop-blur-md md:flex" aria-label="Primary">
+          <a href="/guides/" class="rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:bg-white/5">Guides</a>
+          <a href="/about/" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">About</a>
+          <a href="/contact/" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Contact</a>
+          <a href="https://console.pilaris.pro/docs" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Docs</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="/guides/" class="hidden text-[13px] font-medium text-gray-300 transition hover:text-white sm:inline-flex">All guides</a>
+          <a href="https://console.pilaris.pro" class="rounded-full bg-white px-5 py-2 text-[13px] font-semibold text-obsidian transition hover:bg-gray-200">Get started</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="relative z-10 mx-auto max-w-7xl px-6 pb-14 pt-8 sm:pb-20 sm:pt-14">
+      <div class="mx-auto max-w-3xl">
+        <p class="text-[11px] font-medium text-gray-400"><a href="/guides/" class="hover:text-white">Guides</a> <span class="mx-1 text-gray-600">/</span> Server administration</p>
+        <h1 class="mt-4 font-serif text-5xl leading-[1.05] tracking-[-0.03em] text-white sm:text-6xl">How to keep a small Minecraft server safe</h1>
+        <p class="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-gray-400 sm:text-lg">A public Minecraft server is a small internet service, and it deserves the same basics as any other: a guest list, strong credentials, trustworthy software and a backup you have actually downloaded. None of it takes long to set up.</p>
+        <p class="mt-4 font-mono text-xs text-gray-500">Last updated: December 18, 2026</p>
+      </div>
+    </section>
+  </div>
+
+  <main class="mx-auto max-w-7xl px-6 py-12 sm:py-16">
+    <article class="mx-auto max-w-3xl space-y-10 text-[15px] leading-7 text-gray-300">
+      <section class="space-y-3">
+        <h2 class="text-xl font-semibold tracking-tight text-white">1. Use a whitelist from day one</h2>
+        <p>A whitelist is the simplest security control you have: only listed players can join. In <code class="font-mono text-xs">server.properties</code> set:</p>
+        <ul class="list-disc space-y-2 pl-5">
+          <li><code class="font-mono text-xs">white-list=true</code></li>
+          <li><code class="font-mono text-xs">enforce-whitelist=true</code> (also kicks players who are removed while online on the next reload)</li>
+        </ul>
+        <p>Then run <code class="font-mono text-xs">/whitelist add &lt;player&gt;</code> from the console for each friend, or edit <code class="font-mono text-xs">whitelist.json</code> from the file manager. Bedrock servers use an allowlist instead; manage it from the console or <code class="font-mono text-xs">allowlist.json</code>. Restart or reload after changing the setting. Never open a server to the public without one unless you genuinely want anonymous players.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">2. Keep online-mode enabled</h2>
+        <p>Java servers verify player accounts with Mojang when <code class="font-mono text-xs">online-mode=true</code>, which is the default. Turning it off lets anyone use any username, including yours. The only legitimate reason to disable it is a proxy/network setup, and a small server does not need one. If you run Bedrock, authentication is handled by Xbox Live - protect the Microsoft accounts instead and keep the allowlist on.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">3. Be stingy with operator status</h2>
+        <p><code class="font-mono text-xs">/op</code> gives full command power, including world-destroying commands and access to server settings. Only people you would give your admin password to should be op. On Paper, use a permissions plugin such as LuckPerms to give staff exactly what they need instead of full op. Review <code class="font-mono text-xs">ops.json</code> from time to time and remove anyone who no longer needs it.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">4. Protect your panel and SFTP credentials</h2>
+        <p>Console access is server access: whoever has it can delete your world. Use a unique password stored in a password manager, and never reuse it from another site. <strong class="text-white">Never share your console or SFTP login</strong> - not with a plugin developer, not with a &ldquo;staff member&rdquo;, not to get free ranks. Legitimate support does not need your password.</p>
+        <p>Also secure the account you sign in with (Discord) and the email behind it: enable two-factor authentication there, and be suspicious of DMs that ask you to log in somewhere to fix a server problem.</p>
+        <figure class="space-y-2">
+          <img src="/assets/pilaris-dashboard-all/shots/files.png" alt="Pilaris web file manager showing server directories and configuration files" class="w-full rounded-xl border border-white/10" loading="lazy" />
+          <figcaption class="text-xs text-gray-500">The file manager can edit every config on your server - treat access to it like root access.</figcaption>
+        </figure>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">5. Install plugins and mods from official sources</h2>
+        <p>Use the panel&rsquo;s Modrinth installer where you can, and prefer official Modrinth/CurseForge/SpigotMC pages when uploading jars manually. Check the author, the download count, the version compatibility and recent updates. Never run a jar someone sent you on Discord or a &ldquo;cracked premium&rdquo; plugin - backdoors are common and they run with full server access. Take a backup before adding anything and read the console after restarting (our <a href="/guides/plugins-and-mods/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">plugins and mods guide</a> covers this in detail).</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">6. Back up before you change anything</h2>
+        <p>Pilaris includes self-service backups, but they are <strong class="text-white">not guaranteed</strong> - treat them as a convenience, not a contract. Before an update, a plugin install or a big world edit, create a backup and then <strong class="text-white">download it</strong> to your own computer. A backup that only exists on the same server is not a real backup. Test a restore once on a throwaway world so you know the process works.</p>
+        <figure class="space-y-2">
+          <img src="/assets/pilaris-dashboard-all/shots/backups.png" alt="Pilaris backups screen with snapshot and restore controls" class="w-full rounded-xl border border-white/10" loading="lazy" />
+          <figcaption class="text-xs text-gray-500">Create a snapshot before risky changes, then download it for safekeeping.</figcaption>
+        </figure>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">7. Limit griefing and keep evidence</h2>
+        <p>Even with friends, accidents happen. A claims plugin (for Paper) plus a block-logging plugin such as CoreProtect lets you roll back damage instead of guessing. Keep the whitelist tight, don&rsquo;t give build permissions to strangers, and review logs after odd incidents. If a player is abusive in chat, the <a href="/acceptable-use/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Acceptable Use Policy</a> explains what is not allowed and how to report it.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">8. If you think you have been compromised</h2>
+        <ol class="list-decimal space-y-2 pl-5">
+          <li>Stop the server from the console.</li>
+          <li>Change the panel and SFTP password, and the Discord/email password if either may be exposed. Enable 2FA.</li>
+          <li>Check <code class="font-mono text-xs">ops.json</code>, <code class="font-mono text-xs">whitelist.json</code> and recently added plugin jars.</li>
+          <li>Restore a backup from before the incident, or download your world and run it locally to inspect it.</li>
+          <li>Remove the suspicious plugin, update the rest, and only then start again.</li>
+        </ol>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">9. Keep the software updated and watch the log</h2>
+        <p>Updates fix security holes as well as bugs: keep the server jar, plugins and mods reasonably current, and read the console after each restart. A wall of warnings after an update is your early warning system. Log in every so often as a normal player and check what has changed - new builds, unfamiliar operators, or plugins nobody remembers installing. On the panel side, review your own sessions and remove servers or files you no longer use.</p>
+        <p>Finally, think about who can reach the server. A whitelist handles players, but your address itself can still be scanned by bots. That is normal on the internet: strong plugins, current software and a downloaded backup matter more than hiding the IP. If someone floods the connection, the host and the panel are the place to look for protection - not a plugin you install in panic.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">A five-minute checklist</h2>
+        <ul class="list-disc space-y-2 pl-5">
+          <li>Whitelist on, online-mode on, op list reviewed.</li>
+          <li>Unique panel password, 2FA on Discord and email.</li>
+          <li>Only official plugin sources; nothing untrusted in <code class="font-mono text-xs">plugins/</code> or <code class="font-mono text-xs">mods/</code>.</li>
+          <li>A recent backup downloaded off the server.</li>
+          <li>No stranger has your SFTP details.</li>
+        </ul>
+      </section>
+
+      <section class="rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
+        <h2 class="text-lg font-semibold tracking-tight text-white">Create your free server</h2>
+        <p class="mt-2 text-sm leading-relaxed text-gray-400">Start with the 4 GiB default plan, add your plugins or pack, and watch live usage from the statistics page as your world grows.</p>
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+          <a href="https://console.pilaris.pro" class="inline-flex h-11 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-obsidian transition hover:bg-gray-200">Deploy a server</a>
+          <a href="/guides/" class="inline-flex h-11 items-center justify-center rounded-full border border-white/15 px-6 text-sm font-medium text-white transition hover:bg-white/10">All guides</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="border-t border-white/5 bg-obsidian">
+    <div class="mx-auto max-w-7xl px-6 py-10">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <img src="/assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto opacity-90" />
+          <p class="mt-3 text-xs text-gray-400">&copy; 2026 Pilaris. All rights reserved. Not affiliated with any of the games mentioned.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-400">
+          <a href="/guides/" class="text-white">Guides</a>
+          <a href="/about/" class="transition hover:text-white">About</a>
+          <a href="/contact/" class="transition hover:text-white">Contact</a>
+          <a href="/privacy/" class="transition hover:text-white">Privacy</a>
+          <a href="/terms/" class="transition hover:text-white">Terms</a>
+          <a href="/acceptable-use/" class="transition hover:text-white">Acceptable Use</a>
+          <a href="/" class="transition hover:text-white">Home</a>
+        </div>
+      </div>
+    </div>
+      <p class="mx-auto max-w-7xl px-6 pb-8 text-xs text-gray-500">
+        <button type="button" data-cookie-settings class="underline decoration-white/20 underline-offset-4 transition hover:text-white">Cookie settings</button>
+      </p>
+  </footer>
+  <aside id="cookie-banner" class="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-3xl rounded-2xl border border-white/15 bg-surface/95 p-5 text-sm text-gray-300 shadow-2xl backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:p-6" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
+    <h2 id="cookie-title" class="text-base font-semibold text-white">Cookies and advertising</h2>
+    <p id="cookie-desc" class="mt-2 leading-relaxed">We use essential storage to run this site. With your consent, we may also use cookies for advertising and measurement (including Google AdSense). Read our <a href="../../privacy/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Privacy Policy</a> and <a href="../../terms/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Terms</a>.</p>
+    <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+      <button type="button" data-cookie-choice="essential" class="inline-flex h-10 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10">Only essential</button>
+      <button type="button" data-cookie-choice="all" class="inline-flex h-10 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10">Accept all</button>
+    </div>
+  </aside>
+  <script src="../../assets/consent.js" defer></script>
+</body>
+</html>

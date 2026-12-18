@@ -1,0 +1,12 @@
+# ads.txt for pilaris.pro (IAB ads.txt / AdSense seller authorization)
+#
+# No publisher ID yet: AdSense has not approved this site, so no authorized
+# seller is declared here. Once AdSense gives you a publisher ID, replace
+# pub-XXXXXXXXXXXXXXXX below with it, uncomment the line, and deploy:
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+#
+# Keep this file at the site root so https://www.pilaris.pro/ads.txt returns
+# HTTP 200 with Content-Type text/plain. Serve the same file at the apex
+# https://pilaris.pro/ads.txt if the apex ever stops redirecting to www.
+# Google docs: https://support.google.com/adsense/answer/12171244

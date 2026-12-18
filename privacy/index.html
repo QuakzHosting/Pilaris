@@ -3,6 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Consent Mode v2 defaults: denied everywhere until the visitor chooses.
+       This must stay before every other script on the page. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+  </script>
+
   <title>Privacy Policy | Pilaris</title>
   <meta name="description" content="Privacy Policy for Pilaris, a free game server hosting platform." />
   <link rel="canonical" href="https://www.pilaris.pro/privacy/" />
@@ -12,21 +26,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-          },
-          colors: { obsidian: '#07080A', surface: '#0F1115', ink: '#F9FAFB' }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="../assets/site.css" />
+  <!-- AdSense activation (the single place to add it): after approval, put the
+       AdSense script here with your real publisher ID, e.g.
+       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+       Keep it below the Consent Mode default above. See README.md. -->
+
   <style>
     html { scroll-padding-top: 6rem; }
     ::selection { background: #F9FAFB; color: #07080A; }
@@ -66,7 +71,7 @@
         </div>
         <h1 class="mt-6 font-serif text-5xl leading-[1.05] tracking-[-0.03em] text-white sm:text-6xl">Privacy Policy</h1>
         <p class="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-gray-400 sm:text-lg">How Pilaris collects, uses, shares, and protects information when you use our services.</p>
-        <p class="mt-4 font-mono text-xs text-gray-500">Last updated: December 15, 2026</p>
+        <p class="mt-4 font-mono text-xs text-gray-500">Last updated: December 18, 2026</p>
       </div>
     </section>
   </div>
@@ -156,10 +161,11 @@
 
             <section class="space-y-3 border-t border-white/10 pt-8">
               <h2 class="text-xl font-semibold tracking-tight text-white">10. Advertising, advertising cookies and your choices</h2>
-              <p>We may display advertising on our public websites to help cover the cost of free servers. Advertising may be served by <strong class="text-white">Google AdSense</strong> (Google LLC) and other advertising partners.</p>
-              <p>Google and its partners may use cookies (including Google&rsquo;s DoubleClick advertising cookie), web beacons, and similar technologies to serve ads based on your prior visits to this website and other websites, to remember that you have visited a website, to limit how often you see an ad, and to measure advertising performance. This may involve processing information such as your IP address, device and browser identifiers, and pages visited. Google&rsquo;s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</p>
-              <p>Where required by law — including in the EEA, the United Kingdom and Switzerland — we obtain your consent through a Google-certified consent management platform before serving personalised advertising. Where consent is not given, only non-personalised ads may be shown. We do not serve personalised ads to children under 16, and adverts are not shown on account, payment or server-management screens.</p>
-              <p>You may opt out of personalised advertising at any time through <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Google Ads Settings</a>, <a href="https://www.youronlinechoices.com" target="_blank" rel="noopener noreferrer" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Your Online Choices</a> (EEA), or the <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">About Ads / DAA choices page</a> (US). You can also control cookies through your browser settings. For how Google uses data from sites and apps that use its services, see Google&rsquo;s <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">partner sites policy</a>.</p>
+              <p>We may display advertising on our public website to help cover the cost of free servers. <strong class="text-white">Advertising is not active on this site today</strong>: no advertising script and no advertising cookie is loaded. When it is enabled, advertising may be served by <strong class="text-white">Google AdSense</strong> (Google LLC) and other advertising partners.</p>
+              <p>Our own cookie banner appears on every public page. It offers &ldquo;Accept all&rdquo; and &ldquo;Only essential&rdquo; with equal prominence, stores your choice in your browser&rsquo;s local storage (not in a cookie), and can be reopened at any time from &ldquo;Cookie settings&rdquo; in the footer. We also set Google Consent Mode v2 signals to denied by default for ad_storage, ad_user_data, ad_personalization and analytics_storage; if you choose &ldquo;Accept all&rdquo;, those signals are updated to granted in your browser.</p>
+              <p>If advertising is enabled, Google and its partners may use cookies (including Google&rsquo;s DoubleClick advertising cookie), web beacons, and similar technologies to serve ads based on your prior visits to this website and other websites, to remember that you have visited a website, to limit how often you see an ad, and to measure advertising performance. This may involve processing information such as your IP address, device and browser identifiers, and pages visited. Google&rsquo;s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</p>
+              <p>For personalised advertising in the EEA, the United Kingdom and Switzerland, Google requires consent collected through a Google-certified consent management platform. After our AdSense account is approved, we will enable Google&rsquo;s certified CMP in AdSense Privacy &amp; Messaging; until then, no ads are served and no advertising cookies are set. Where consent is not given, only non-personalised ads may be shown. We do not serve personalised ads to children under 16, and adverts are not shown on account, payment or server-management screens.</p>
+              <p>Once advertising is enabled, you may opt out of personalised advertising at any time through <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Google Ads Settings</a>, <a href="https://www.youronlinechoices.com" target="_blank" rel="noopener noreferrer" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Your Online Choices</a> (EEA), or the <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">About Ads / DAA choices page</a> (US). You can also control cookies through your browser settings. For how Google uses data from sites and apps that use its services, see Google&rsquo;s <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">partner sites policy</a>.</p>
             </section>
 
             <section class="space-y-3 border-t border-white/10 pt-8">
@@ -187,6 +193,18 @@
         </div>
       </div>
     </div>
+      <p class="mx-auto max-w-7xl px-6 pb-8 text-xs text-gray-500">
+        <button type="button" data-cookie-settings class="underline decoration-white/20 underline-offset-4 transition hover:text-white">Cookie settings</button>
+      </p>
   </footer>
+  <aside id="cookie-banner" class="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-3xl rounded-2xl border border-white/15 bg-surface/95 p-5 text-sm text-gray-300 shadow-2xl backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:p-6" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
+    <h2 id="cookie-title" class="text-base font-semibold text-white">Cookies and advertising</h2>
+    <p id="cookie-desc" class="mt-2 leading-relaxed">We use essential storage to run this site. With your consent, we may also use cookies for advertising and measurement (including Google AdSense). Read our <a href="../privacy/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Privacy Policy</a> and <a href="../terms/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Terms</a>.</p>
+    <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+      <button type="button" data-cookie-choice="essential" class="inline-flex h-10 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10">Only essential</button>
+      <button type="button" data-cookie-choice="all" class="inline-flex h-10 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10">Accept all</button>
+    </div>
+  </aside>
+  <script src="../assets/consent.js" defer></script>
 </body>
 </html>

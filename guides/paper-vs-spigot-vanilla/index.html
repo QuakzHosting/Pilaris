@@ -3,6 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Consent Mode v2 defaults: denied everywhere until the visitor chooses.
+       This must stay before every other script on the page. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+  </script>
+
   <title>Paper vs. Spigot vs. Vanilla Minecraft Server Software | Pilaris Guides</title>
   <meta name="description" content="Paper, Spigot or Vanilla: compared for plugins, performance and player requirements — plus when Fabric or Forge modpacks are the right choice instead." />
   <link rel="canonical" href="https://www.pilaris.pro/guides/paper-vs-spigot-vanilla/" />
@@ -15,21 +29,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-          },
-          colors: { obsidian: '#07080A', surface: '#0F1115', ink: '#F9FAFB' }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <!-- AdSense activation (the single place to add it): after approval, put the
+       AdSense script here with your real publisher ID, e.g.
+       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+       Keep it below the Consent Mode default above. See README.md. -->
+
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Article","headline":"Paper vs. Spigot vs. Vanilla: Which Minecraft Server Software Should You Pick?","description":"Comparing Vanilla, Spigot and Paper for plugins and performance, and when Fabric or Forge modpacks are the right choice.","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"Pilaris","url":"https://www.pilaris.pro/"},"publisher":{"@type":"Organization","name":"Pilaris","url":"https://www.pilaris.pro/","logo":{"@type":"ImageObject","url":"https://www.pilaris.pro/assets/pilaris-wordmark.png"}},"mainEntityOfPage":"https://www.pilaris.pro/guides/paper-vs-spigot-vanilla/"}
   </script>
@@ -124,7 +129,7 @@
 
       <section class="space-y-3 border-t border-white/10 pt-8">
         <h2 class="text-xl font-semibold tracking-tight text-white">Choosing on Pilaris</h2>
-        <p>At server creation you pick the edition first, then the Minecraft version and location (currently Stockholm). Match all three to what your plugins or pack expect: a plugin built for a different game version will usually fail to load, and the console's last error lines will say so. The safest path is choosing correctly up front. Changing loaders later is not a simple toggle — <a href="/guides/plugins-and-mods/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">back up first, change one thing at a time, and restart to test</a>. If you're unsure, ask in our <a href="/contact/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">community</a> before creating.</p>
+        <p>At server creation you pick the edition first, then the Minecraft version; the location is currently Stockholm, Sweden (our only location). Match all three to what your plugins or pack expect: a plugin built for a different game version will usually fail to load, and the console's last error lines will say so. The safest path is choosing correctly up front. Changing loaders later is not a simple toggle — <a href="/guides/plugins-and-mods/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">back up first, change one thing at a time, and restart to test</a>. If you're unsure, ask in our <a href="/contact/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">community</a> before creating.</p>
       </section>
 
       <section class="space-y-3 border-t border-white/10 pt-8">
@@ -168,6 +173,18 @@
         </div>
       </div>
     </div>
+      <p class="mx-auto max-w-7xl px-6 pb-8 text-xs text-gray-500">
+        <button type="button" data-cookie-settings class="underline decoration-white/20 underline-offset-4 transition hover:text-white">Cookie settings</button>
+      </p>
   </footer>
+  <aside id="cookie-banner" class="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-3xl rounded-2xl border border-white/15 bg-surface/95 p-5 text-sm text-gray-300 shadow-2xl backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:p-6" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
+    <h2 id="cookie-title" class="text-base font-semibold text-white">Cookies and advertising</h2>
+    <p id="cookie-desc" class="mt-2 leading-relaxed">We use essential storage to run this site. With your consent, we may also use cookies for advertising and measurement (including Google AdSense). Read our <a href="../../privacy/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Privacy Policy</a> and <a href="../../terms/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Terms</a>.</p>
+    <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+      <button type="button" data-cookie-choice="essential" class="inline-flex h-10 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10">Only essential</button>
+      <button type="button" data-cookie-choice="all" class="inline-flex h-10 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10">Accept all</button>
+    </div>
+  </aside>
+  <script src="../../assets/consent.js" defer></script>
 </body>
 </html>
