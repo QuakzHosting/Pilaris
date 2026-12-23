@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Much RAM Does a Minecraft Server Need? | Pilaris Guides</title>
+  <meta name="description" content="How much RAM does a Minecraft server need? Recommendations for vanilla, Paper plugin servers and modpacks, signs you have too little, and why more RAM is not always the fix." />
+  <link rel="canonical" href="https://www.pilaris.pro/guides/minecraft-ram-guide/" />
+  <meta property="og:url" content="https://www.pilaris.pro/guides/minecraft-ram-guide/" />
+  <meta property="og:title" content="How Much RAM Does a Minecraft Server Need? | Pilaris" />
+  <meta property="og:description" content="RAM recommendations for vanilla, plugin and modded Minecraft servers, plus how to tell if your server needs more." />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080A'/%3E%3Cpath d='M10 25V9.5l4.5-1.5V25H10Z' fill='%23fff'/%3E%3Cpath d='M18 25V5l4.5-1.5V25H18Z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: { obsidian: '#07080A', surface: '#0F1115', ink: '#F9FAFB' }
+        }
+      }
+    };
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"How Much RAM Does a Minecraft Server Need?","description":"RAM recommendations for vanilla, Paper plugin servers and modpacks, signs of too little memory, and when more RAM is not the fix.","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"Pilaris","url":"https://www.pilaris.pro/"},"publisher":{"@type":"Organization","name":"Pilaris","url":"https://www.pilaris.pro/","logo":{"@type":"ImageObject","url":"https://www.pilaris.pro/assets/pilaris-wordmark.png"}},"mainEntityOfPage":"https://www.pilaris.pro/guides/minecraft-ram-guide/"}
+  </script>
+  <style>
+    html { scroll-padding-top: 6rem; }
+    ::selection { background: #F9FAFB; color: #07080A; }
+  </style>
+</head>
+<body class="overflow-x-hidden bg-obsidian font-sans text-ink antialiased">
+  <div class="relative isolate overflow-hidden border-b border-white/5">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#182030] via-[#171922] to-obsidian"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.08),transparent_55%)]"></div>
+    </div>
+    <header class="relative z-40">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5">
+        <a href="/" class="flex shrink-0 items-center" aria-label="Pilaris home">
+          <img src="/assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto sm:h-7" />
+        </a>
+        <nav class="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-2 backdrop-blur-md md:flex" aria-label="Primary">
+          <a href="/guides/" class="rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:bg-white/5">Guides</a>
+          <a href="/about/" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">About</a>
+          <a href="/contact/" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Contact</a>
+          <a href="https://console.pilaris.pro/docs" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Docs</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="/guides/" class="hidden text-[13px] font-medium text-gray-300 transition hover:text-white sm:inline-flex">All guides</a>
+          <a href="https://console.pilaris.pro" class="rounded-full bg-white px-5 py-2 text-[13px] font-semibold text-obsidian transition hover:bg-gray-200">Get started</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="relative z-10 mx-auto max-w-7xl px-6 pb-14 pt-8 sm:pb-20 sm:pt-14">
+      <div class="mx-auto max-w-3xl">
+        <p class="text-[11px] font-medium text-gray-400"><a href="/guides/" class="hover:text-white">Guides</a> <span class="mx-1 text-gray-600">/</span> Server resources</p>
+        <h1 class="mt-4 font-serif text-5xl leading-[1.05] tracking-[-0.03em] text-white sm:text-6xl">How much RAM does a Minecraft server need?</h1>
+        <p class="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-gray-400 sm:text-lg">Most small servers need less RAM than people expect — and some modpacks need far more. Here's how to size yours, and how to tell when memory really is the problem.</p>
+        <p class="mt-4 font-mono text-xs text-gray-500">Last updated: December 15, 2026</p>
+      </div>
+    </section>
+  </div>
+
+  <main class="mx-auto max-w-7xl px-6 py-12 sm:py-16">
+    <article class="mx-auto max-w-3xl space-y-10 text-[15px] leading-7 text-gray-300">
+      <section class="space-y-3">
+        <h2 class="text-xl font-semibold tracking-tight text-white">The short answer</h2>
+        <p>For a vanilla or lightly-plugined server with a handful of players, <strong class="text-white">2–4 GB</strong> is plenty. Plugin servers with dozens of extensions usually sit comfortably at <strong class="text-white">3–6 GB</strong>. Modpacks are the wildcard: small packs run in 3–4 GB, while large kitchen-sink packs commonly want <strong class="text-white">6–12 GB</strong> or more — most packs list a minimum on their download page, and you should always plan a little above it. RAM is also only half the story: a starved CPU causes lag that no amount of memory can fix.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">Recommended RAM by server type</h2>
+        <div class="overflow-x-auto rounded-xl border border-white/10">
+          <table class="w-full min-w-[520px] text-left text-sm">
+            <thead>
+              <tr class="border-b border-white/10 bg-white/5 text-white">
+                <th class="px-4 py-3 font-medium">Server type</th>
+                <th class="px-4 py-3 font-medium">Players</th>
+                <th class="px-4 py-3 font-medium">Suggested RAM</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              <tr><td class="px-4 py-3">Vanilla SMP with friends</td><td class="px-4 py-3 text-gray-400">2–10</td><td class="px-4 py-3 text-gray-400">2 GB</td></tr>
+              <tr><td class="px-4 py-3">Paper/Spigot with plugins</td><td class="px-4 py-3 text-gray-400">5–25</td><td class="px-4 py-3 text-gray-400">3–4 GB</td></tr>
+              <tr><td class="px-4 py-3">Public plugin server</td><td class="px-4 py-3 text-gray-400">25–100+</td><td class="px-4 py-3 text-gray-400">6–10 GB</td></tr>
+              <tr><td class="px-4 py-3">Light Fabric/Forge modpack</td><td class="px-4 py-3 text-gray-400">2–10</td><td class="px-4 py-3 text-gray-400">4 GB</td></tr>
+              <tr><td class="px-4 py-3">Large modpack (100+ mods)</td><td class="px-4 py-3 text-gray-400">2–20</td><td class="px-4 py-3 text-gray-400">6–12 GB</td></tr>
+              <tr><td class="px-4 py-3">Bedrock server</td><td class="px-4 py-3 text-gray-400">2–20</td><td class="px-4 py-3 text-gray-400">2–4 GB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>These are starting points, not guarantees. World size, view distance, the number of loaded chunks, entity-heavy farms and individual plugins or mods can push actual usage well above the baseline. If a pack states a minimum, treat that as a floor and add headroom for the world growing over time.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">Signs you have too little RAM</h2>
+        <ul class="list-disc space-y-2 pl-5">
+          <li><strong class="text-white">Periodic lag spikes</strong> every few seconds or minutes, especially while chunks load — often the Java garbage collector struggling with a cramped heap.</li>
+          <li><strong class="text-white">Memory usage pinned near 100%</strong> in your panel statistics while players are online.</li>
+          <li><strong class="text-white">Crashes mentioning memory</strong> (`OutOfMemoryError`, or the process being killed) when several players explore new terrain at once.</li>
+          <li><strong class="text-white">Long freezes when saving or teleporting</strong> across the world.</li>
+        </ul>
+        <p>On Pilaris you can watch live RAM and CPU use from your server's statistics and console. Check usage with a few players online before concluding you need more — an empty server at 3 AM tells you nothing.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">When more RAM is not the fix</h2>
+        <p>Tick-rate lag (low TPS) is usually CPU-bound: too many entities, too many plugins doing work every tick, or an oversized view distance. Giving a CPU-starved server another 4 GB changes nothing except the bill. The better first moves are reducing view distance, checking for a misbehaving plugin or farm, and using a performance-oriented jar such as Paper — see our guide to <a href="/guides/paper-vs-spigot-vanilla/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">choosing server software</a>.</p>
+        <p>Conversely, handing a small server an enormous allocation “just in case” is wasteful and can even hurt: a larger heap means longer garbage-collection pauses when they do happen. Size for your actual workload, then grow if measurements say so.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">What you start with on Pilaris</h2>
+        <p>Every new account's default plan includes <strong class="text-white">4 GiB RAM, 1.5 CPU cores (150%), 10 GiB disk and 1 server slot</strong>. That comfortably covers a vanilla or plugin SMP for friends and light modpacks. The dashboard always shows your available resources — plan plus any permanent upgrades or active rentals, minus what your existing servers use — before you create or resize anything.</p>
+        <p>If you outgrow the starter allocation, permanent upgrades in the <a href="https://console.pilaris.pro/store" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Store</a> add RAM, CPU, disk and slots to your account permanently (they are account-wide and survive deleting a server), while weekly rentals add capacity for a short event or a heavier pack. Either way, create a <a href="/guides/plugins-and-mods/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">backup before changing anything</a>, and restart the server after applying new resources so the new limits take effect.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">Frequently asked questions</h2>
+        <h3 class="pt-2 font-medium text-white">Does allocating more RAM increase TPS?</h3>
+        <p>Only if memory is actually the bottleneck. TPS is primarily limited by CPU and by how much work your plugins, mods and world are doing per tick.</p>
+        <h3 class="pt-2 font-medium text-white">How much RAM for a 100-mod modpack?</h3>
+        <p>Start with the pack's stated minimum plus roughly 2 GB of headroom — commonly 6–8 GB total — then adjust from live usage. Always match the loader (Fabric or Forge) and game version the pack expects.</p>
+        <h3 class="pt-2 font-medium text-white">Can players join a bigger server with a small client?</h3>
+        <p>Yes. Server RAM and player device RAM are separate. Players need enough memory on their own machines for their client and any mods, but that has nothing to do with your server allocation.</p>
+      </section>
+
+      <section class="rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
+        <h2 class="text-lg font-semibold tracking-tight text-white">Create your free server</h2>
+        <p class="mt-2 text-sm leading-relaxed text-gray-400">Start with the 4 GiB default plan, add your plugins or pack, and watch live usage from the statistics page as your world grows.</p>
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+          <a href="https://console.pilaris.pro" class="inline-flex h-11 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-obsidian transition hover:bg-gray-200">Deploy a server</a>
+          <a href="/guides/plugins-and-mods/" class="inline-flex h-11 items-center justify-center rounded-full border border-white/15 px-6 text-sm font-medium text-white transition hover:bg-white/10">Next: plugins &amp; mods</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="border-t border-white/5 bg-obsidian">
+    <div class="mx-auto max-w-7xl px-6 py-10">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <img src="/assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto opacity-90" />
+          <p class="mt-3 text-xs text-gray-400">&copy; 2026 Pilaris. All rights reserved. Not affiliated with any of the games mentioned.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-400">
+          <a href="/guides/" class="text-white">Guides</a>
+          <a href="/about/" class="transition hover:text-white">About</a>
+          <a href="/contact/" class="transition hover:text-white">Contact</a>
+          <a href="/privacy/" class="transition hover:text-white">Privacy</a>
+          <a href="/terms/" class="transition hover:text-white">Terms</a>
+          <a href="/acceptable-use/" class="transition hover:text-white">Acceptable Use</a>
+          <a href="/" class="transition hover:text-white">Home</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

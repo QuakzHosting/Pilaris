@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft Server Guides | Pilaris</title>
+  <meta name="description" content="Practical guides to hosting a Minecraft server: how much RAM you need, Paper vs. Spigot vs. Vanilla explained, and how to install plugins and mods safely." />
+  <link rel="canonical" href="https://www.pilaris.pro/guides/" />
+  <meta property="og:url" content="https://www.pilaris.pro/guides/" />
+  <meta property="og:title" content="Minecraft Server Guides | Pilaris" />
+  <meta property="og:description" content="How much RAM does a Minecraft server need, which server software should you pick, and how to install plugins and mods — explained clearly." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080A'/%3E%3Cpath d='M10 25V9.5l4.5-1.5V25H10Z' fill='%23fff'/%3E%3Cpath d='M18 25V5l4.5-1.5V25H18Z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: { obsidian: '#07080A', surface: '#0F1115', ink: '#F9FAFB' }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-padding-top: 6rem; }
+    ::selection { background: #F9FAFB; color: #07080A; }
+  </style>
+</head>
+<body class="overflow-x-hidden bg-obsidian font-sans text-ink antialiased">
+  <div class="relative isolate overflow-hidden border-b border-white/5">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#182030] via-[#171922] to-obsidian"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.08),transparent_55%)]"></div>
+    </div>
+    <header class="relative z-40">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5">
+        <a href="/" class="flex shrink-0 items-center" aria-label="Pilaris home">
+          <img src="/assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto sm:h-7" />
+        </a>
+        <nav class="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-2 backdrop-blur-md md:flex" aria-label="Primary">
+          <a href="/guides/" class="rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:bg-white/5">Guides</a>
+          <a href="/about/" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">About</a>
+          <a href="/contact/" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Contact</a>
+          <a href="https://console.pilaris.pro/docs" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Docs</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="/" class="hidden text-[13px] font-medium text-gray-300 transition hover:text-white sm:inline-flex">Back to home</a>
+          <a href="https://console.pilaris.pro" class="rounded-full bg-white px-5 py-2 text-[13px] font-semibold text-obsidian transition hover:bg-gray-200">Get started</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="relative z-10 mx-auto max-w-7xl px-6 pb-14 pt-8 sm:pb-20 sm:pt-14">
+      <div class="mx-auto max-w-3xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 backdrop-blur-md">
+          <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-gray-300">Guides</span>
+        </div>
+        <h1 class="mt-6 font-serif text-5xl leading-[1.05] tracking-[-0.03em] text-white sm:text-6xl">Minecraft hosting, explained.</h1>
+        <p class="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-gray-400 sm:text-lg">The questions every new server owner asks — how much RAM you really need, which server software to pick, and how to add plugins and mods without breaking your world.</p>
+      </div>
+    </section>
+  </div>
+
+  <main class="mx-auto max-w-7xl px-6 py-12 sm:py-16">
+    <div class="grid gap-4 md:grid-cols-3">
+      <article class="flex flex-col rounded-2xl border border-white/10 bg-surface p-6">
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-gray-500">Resources</p>
+        <h2 class="mt-3 text-lg font-semibold tracking-tight text-white">How much RAM does a Minecraft server need?</h2>
+        <p class="mt-2 flex-1 text-sm leading-relaxed text-gray-400">RAM recommendations by server type — vanilla SMPs, plugin servers and modpacks — plus the signs you have too little, and why more RAM isn't always the fix.</p>
+        <a href="/guides/minecraft-ram-guide/" class="mt-5 text-sm font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Read the RAM guide →</a>
+      </article>
+
+      <article class="flex flex-col rounded-2xl border border-white/10 bg-surface p-6">
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-gray-500">Server software</p>
+        <h2 class="mt-3 text-lg font-semibold tracking-tight text-white">Paper vs. Spigot vs. Vanilla: which should you pick?</h2>
+        <p class="mt-2 flex-1 text-sm leading-relaxed text-gray-400">The three Java editions compared — plugins, performance and player requirements — and how to choose at server creation time on Pilaris.</p>
+        <a href="/guides/paper-vs-spigot-vanilla/" class="mt-5 text-sm font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Compare the editions →</a>
+      </article>
+
+      <article class="flex flex-col rounded-2xl border border-white/10 bg-surface p-6">
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-gray-500">Plugins &amp; mods</p>
+        <h2 class="mt-3 text-lg font-semibold tracking-tight text-white">How to install plugins and mods on your server</h2>
+        <p class="mt-2 flex-1 text-sm leading-relaxed text-gray-400">Step-by-step installation from the Pilaris panel, version matching, backups first, and how to read the console when something won't load.</p>
+        <a href="/guides/plugins-and-mods/" class="mt-5 text-sm font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Install plugins &amp; mods →</a>
+      </article>
+    </div>
+
+    <section class="mx-auto mt-12 max-w-3xl rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
+      <h2 class="text-lg font-semibold tracking-tight text-white">More in the console documentation</h2>
+      <p class="mt-2 text-sm leading-relaxed text-gray-400">Account and panel-specific topics — getting started, renewals, Eco Sleep, earning and the store, and FAQs — are documented in full inside the console, right next to your servers.</p>
+      <a href="https://console.pilaris.pro/docs" class="mt-4 inline-flex h-10 items-center rounded-full border border-white/15 px-5 text-sm font-medium text-white transition hover:bg-white/10">Open console docs</a>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/5 bg-obsidian">
+    <div class="mx-auto max-w-7xl px-6 py-10">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <img src="/assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto opacity-90" />
+          <p class="mt-3 text-xs text-gray-400">&copy; 2026 Pilaris. All rights reserved. Not affiliated with any of the games mentioned.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-400">
+          <a href="/guides/" class="text-white">Guides</a>
+          <a href="/about/" class="transition hover:text-white">About</a>
+          <a href="/contact/" class="transition hover:text-white">Contact</a>
+          <a href="/privacy/" class="transition hover:text-white">Privacy</a>
+          <a href="/terms/" class="transition hover:text-white">Terms</a>
+          <a href="/acceptable-use/" class="transition hover:text-white">Acceptable Use</a>
+          <a href="/" class="transition hover:text-white">Home</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

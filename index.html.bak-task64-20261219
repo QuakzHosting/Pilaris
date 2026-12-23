@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Consent Mode v2 defaults: denied everywhere until the visitor chooses.
+       This must stay before every other script on the page. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+  </script>
+
+  <title>Pilaris | Minecraft Server Hosting</title>
+  <meta name="description" content="Minecraft server hosting with a one-time 72-hour starter credit per account on 4 GB RAM, 10 GB Disk, and 150% CPU. Keep it running with PLR from 1.5 PLR/hour." />
+  <link rel="canonical" href="https://www.pilaris.pro/" />
+  <meta property="og:url" content="https://www.pilaris.pro/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pilaris | Free Minecraft Server Hosting" />
+  <meta property="og:description" content="Start a Minecraft server with one-time 72 hours of starter credit on 4 GB RAM, 10 GB Disk, and 150% CPU. Renew and upgrade with PLR." />
+  <meta property="og:image" content="https://www.pilaris.pro/assets/pilaris-dashboard-all/shots/dashboard.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080A'/%3E%3Cpath d='M10 25V9.5l4.5-1.5V25H10Z' fill='%23fff'/%3E%3Cpath d='M18 25V5l4.5-1.5V25H18Z' fill='%23fff'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.pilaris.pro/#organization",
+        "name": "Pilaris",
+        "url": "https://www.pilaris.pro/",
+        "logo": "https://www.pilaris.pro/assets/pilaris-wordmark.png",
+        "sameAs": ["https://discord.gg/Vsujk4cq5G"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.pilaris.pro/#website",
+        "name": "Pilaris",
+        "url": "https://www.pilaris.pro/",
+        "publisher": { "@id": "https://www.pilaris.pro/#organization" },
+        "description": "Minecraft server hosting with a one-time 72-hour starter credit per account on 4 GB RAM, 10 GB Disk, and 150% CPU."
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I upload my existing world or modpack?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can upload existing world folders, plugin configs, or custom server jars using the built-in Web File Manager or via SFTP."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does DDoS protection work for game traffic?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our website and panel are behind Cloudflare, which filters web traffic. The Minecraft game port does not have guaranteed always-on L3/L4/L7 mitigation: protection there is best-effort and not guaranteed, in line with the Terms (\"as available\")."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does server setup take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Servers usually start installing right away. A Paper server is normally ready in about a minute; Forge/Fabric modpacks and large worlds can take several minutes, and the first start can take longer while files are downloaded and the world is generated."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I switch games or upgrade RAM later?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can scale your server's RAM, CPU, and storage from the control panel as your player count or modpack grows, without losing your world data."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are backups included?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Backups are a self-service feature, not a guaranteed one. You can create a snapshot before risky changes and restore it from the Backups tab, but backup features and retention may change or be withdrawn, and no backup is guaranteed to be kept. Keep your own copies of anything important."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the 72-hour starter credit a repeating trial?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It is one-time 72 hours of running credit per account, not per server. Once used it does not come back, even if you delete the server; later servers start at zero until you top up PLR."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Discord sign-in ask to join a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sign-in needs only your Discord identity and email address. The extra server-join permission (guilds.join) is used only to add you to the official Pilaris Discord community server. You can leave it at any time without losing your Pilaris account."
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- AdSense activation (the single place to add it): after approval, put the
+       AdSense script here with your real publisher ID, e.g.
+       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+       Keep it below the Consent Mode default above. See README.md. -->
+  <link rel="stylesheet" href="assets/landing.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="Pilaris home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M8 26V9.5l5-1.7V26H8Z" fill="#f3ede8"/><path d="M18 26V5l5-1.7V26h-5Z" fill="#f3ede8"/></svg>
+        </span>
+        Pilaris
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#games">Games</a>
+        <a href="#panel">Control panel</a>
+        <a href="#plc-economy">Free tier &amp; PLR</a>
+        <a href="#features">Server tools</a>
+        <a href="#guides">Guides</a>
+        <a href="https://console.pilaris.pro/docs">Docs</a>
+        <a href="https://status.pilaris.pro/">Status</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-login" href="https://console.pilaris.pro/login">Console login</a>
+        <a class="btn btn-cream btn-sm" href="https://console.pilaris.pro/servers/new">Deploy server <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#games">Games</a>
+      <a href="#panel">Control panel</a>
+      <a href="#plc-economy">Free tier &amp; PLR</a>
+      <a href="#features">Server tools</a>
+      <a href="#guides">Guides</a>
+      <a href="https://console.pilaris.pro/docs">Docs</a>
+      <a href="https://status.pilaris.pro/">Status</a>
+      <div class="mobile-actions">
+        <a href="https://console.pilaris.pro/login">Console login</a>
+        <a href="https://console.pilaris.pro/servers/new">Deploy server</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="top"></div>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7L12 2z"/></svg>
+          One-time 72h starter credit · 4 GB RAM · 10 GB Disk · 150% CPU
+        </div>
+        <h1>Game servers built for <span class="accent-text">high tick rates</span> and smooth gameplay.</h1>
+        <p class="hero-sub">Start a Minecraft server with one-time 72 hours of starter credit on 4 GB RAM, 10 GB Disk, and 150% CPU. Manage files, plugins, worlds, and self-service backups from one console.</p>
+        <div class="hero-actions">
+          <a class="btn btn-cream btn-lg btn-block" href="https://console.pilaris.pro/servers/new">Deploy a game server <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-ghost btn-lg btn-block" href="#panel">Tour the control panel</a>
+        </div>
+        <p class="hero-note">No credit card required. Starter credit is one-time 72 hours per account.</p>
+
+        <div class="console-window reveal">
+          <div class="console-bar">
+            <div class="console-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="console-url"><span class="live-dot" aria-hidden="true"></span>console.pilaris.pro</div>
+            <div class="console-tabs" aria-hidden="true"><span>Overview</span><span>Console</span><span>Files</span></div>
+          </div>
+          <img src="assets/pilaris-dashboard-all/shots/dashboard.png" alt="Pilaris control panel dashboard showing available RAM, CPU, disk and server slots" width="2880" height="1620" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST STRIP ============ -->
+    <section class="trust" aria-label="Supported platforms">
+      <p>Built for the way Minecraft communities play</p>
+      <div class="marquee">
+        <div class="marquee-track">
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l4-6 4 6"/></svg>Paper</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>Spigot</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19V8l7-4 7 4v11l-7 3-7-3z"/><path d="M12 4v18"/></svg>Forge</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16v10H4z"/><path d="M8 11h2M14 11h2M9 15h6"/></svg>Fabric</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 5v8l-8 5-8-5V8l8-5z"/></svg>NeoForge</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>Bedrock</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg>Modrinth</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16v10H4z"/><path d="M4 8l4-4h8l4 4"/></svg>Oracle Cloud</span>
+          <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l4-6 4 6"/></svg>Paper</span>
+          <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>Spigot</span>
+          <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19V8l7-4 7 4v11l-7 3-7-3z"/><path d="M12 4v18"/></svg>Forge</span>
+          <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16v10H4z"/><path d="M8 11h2M14 11h2M9 15h6"/></svg>Fabric</span>
+          <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 5v8l-8 5-8-5V8l8-5z"/></svg>NeoForge</span>
+          <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>Bedrock</span>
+          <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg>Modrinth</span>
+          <span class="marquee-item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16v10H4z"/><path d="M4 8l4-4h8l4 4"/></svg>Oracle Cloud</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GAMES ============ -->
+    <section id="games" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Supported games</span>
+          <h2>Minecraft is live today. More worlds are on the roadmap.</h2>
+          <p>Minecraft (Java &amp; Bedrock) is live with 1-click plugins and mods. Additional titles are on the roadmap - select any card to preview.</p>
+        </div>
+        <div class="games-grid reveal" role="tablist" aria-label="Supported games">
+          <button type="button" role="tab" aria-selected="true" class="game-card active" data-game="minecraft">
+            <div class="game-thumb"><img src="assets/games/minecraft.png" alt="Minecraft" loading="lazy" /></div>
+            <div class="game-name">Minecraft <span class="game-tag">Live</span></div>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="game-card" data-game="rust">
+            <div class="game-thumb"><img src="assets/games/rust.png" alt="Rust" loading="lazy" /></div>
+            <div class="game-name">Rust <span class="game-tag">Coming soon</span></div>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="game-card" data-game="palworld">
+            <div class="game-thumb"><img src="assets/games/palworld.png" alt="Palworld" loading="lazy" /></div>
+            <div class="game-name">Palworld <span class="game-tag">Coming soon</span></div>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="game-card" data-game="valheim">
+            <div class="game-thumb"><img src="assets/games/valheim.png" alt="Valheim" loading="lazy" /></div>
+            <div class="game-name">Valheim <span class="game-tag">Coming soon</span></div>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="game-card" data-game="cs2">
+            <div class="game-thumb"><img src="assets/games/counter-strike-2.png" alt="Counter-Strike 2" loading="lazy" /></div>
+            <div class="game-name">Counter-Strike 2 <span class="game-tag">Coming soon</span></div>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="game-card" data-game="ark">
+            <div class="game-thumb"><img src="assets/games/ark-ascended.png" alt="ARK: Survival Ascended" loading="lazy" /></div>
+            <div class="game-name">ARK: Ascended <span class="game-tag">Coming soon</span></div>
+          </button>
+        </div>
+
+        <div class="game-detail reveal">
+          <div class="game-detail-main">
+            <span class="game-tag" id="gameTag">JAVA &amp; BEDROCK</span>
+            <h3 id="gameTitle">Minecraft</h3>
+            <p id="gameDesc">Run vanilla SMPs, high-player Paper networks, or heavy Forge and Fabric modpacks without TPS drops. Choose your server edition, install plugins and mods from the panel, and manage worlds directly from the panel.</p>
+            <a class="btn btn-cream" id="gameCta" href="https://console.pilaris.pro/servers/new">Deploy Minecraft Server <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="game-specs">
+            <div class="spec-row"><span>Supported loaders</span><strong id="gameLoaders">Paper, Spigot, Vanilla, Forge, Fabric, NeoForge, Bedrock</strong></div>
+            <div class="spec-row"><span>Recommended memory</span><strong id="gameRam">4 GB starter, upgradeable</strong></div>
+            <div class="spec-row"><span>Mod &amp; plugin source</span><strong id="gameMods">Modrinth, Spigot</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES / BENTO ============ -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Server tools</span>
+          <h2>Built for server admins, not generic cloud engineers.</h2>
+          <p>Skip SSH setups, manual systemd scripts, and broken mod dependencies. Pilaris gives you the exact tools needed to run a stable community world.</p>
+        </div>
+
+        <div class="bento reveal">
+          <article class="bento-card wide">
+            <div class="bento-visual">
+              <div class="plugin-stage" aria-hidden="true">
+                <div class="plugin-row"><b>EssentialsX</b><span class="pill on">Install 1-click</span></div>
+                <div class="plugin-row"><b>LuckPerms</b><span class="pill on">Install 1-click</span></div>
+                <div class="plugin-row"><b>Fabric API</b><span class="pill">Modrinth</span></div>
+                <div class="plugin-row"><b>Jei</b><span class="pill">Modrinth</span></div>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>One-click Plugins &amp; Mods</h3>
+              <p>Browse and install plugins from Spigot or Modrinth, and mods from Modrinth, directly inside the panel, then restart the server to load them.</p>
+            </div>
+          </article>
+
+          <article class="bento-card narrow">
+            <div class="bento-visual">
+              <div class="code-stage" aria-hidden="true">
+                <div><span class="c"># server.properties</span></div>
+                <div><span class="k">difficulty</span>=<span class="v">hard</span></div>
+                <div><span class="k">max-players</span>=<span class="v">20</span></div>
+                <div><span class="k">view-distance</span>=<span class="v">10</span></div>
+                <div><span class="k">online-mode</span>=<span class="v">true</span></div>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>Web File Manager &amp; Config Editor</h3>
+              <p>Edit server.properties, configs, or custom files right in your browser, or connect via SFTP for bulk transfers.</p>
+            </div>
+          </article>
+
+          <article class="bento-card half">
+            <div class="bento-visual">
+              <div class="world-stage" aria-hidden="true">
+                <div class="world-tile"><i></i><b>Overworld</b><span>Main save</span></div>
+                <div class="world-tile"><i></i><b>Nether</b><span>Reset safely</span></div>
+                <div class="world-tile"><i></i><b>The End</b><span>Upload save</span></div>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>Dedicated World Management</h3>
+              <p>Upload existing saves, switch between seasonal worlds, or reset the Nether and End without touching your main overworld or player inventories.</p>
+            </div>
+          </article>
+
+          <article class="bento-card half">
+            <div class="bento-visual">
+              <div class="backup-stage" aria-hidden="true">
+                <div class="snap"><b>Before update</b><span>Snapshot</span></div>
+                <span class="snap-line"></span>
+                <div class="snap"><b>Backups tab</b><span>1-click restore</span></div>
+                <span class="snap-line"></span>
+                <div class="snap"><b>Roll back</b><span>Full server state</span></div>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>Backups</h3>
+              <p>Create a backup before plugin or mod updates, big builds, or major community events. Restore your entire server state from the Backups tab if anything breaks. Backups are self-service and not guaranteed - keep your own copies of important worlds.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTROL PANEL TOUR ============ -->
+    <section id="panel" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Control panel</span>
+          <h2>Every server tool in one unified control panel.</h2>
+          <p>No clunky legacy panels or separate FTP clients required. Inspect the actual Pilaris interface across provisioning, live management, files, plugins, worlds, and backups.</p>
+        </div>
+
+        <div class="panel-layout reveal">
+          <div class="panel-tabs" role="tablist" aria-label="Control panel views">
+            <button type="button" role="tab" class="panel-tab" data-shot="dashboard" aria-selected="false"><span class="tab-dot"></span>Dashboard Overview</button>
+            <button type="button" role="tab" class="panel-tab" data-shot="servers" aria-selected="false"><span class="tab-dot"></span>Servers</button>
+            <button type="button" role="tab" class="panel-tab" data-shot="create" aria-selected="false"><span class="tab-dot"></span>Create Server</button>
+            <button type="button" role="tab" class="panel-tab" data-shot="manage" aria-selected="true"><span class="tab-dot"></span>Manage &amp; Console</button>
+            <button type="button" role="tab" class="panel-tab" data-shot="files" aria-selected="false"><span class="tab-dot"></span>File Manager</button>
+            <button type="button" role="tab" class="panel-tab" data-shot="plugins" aria-selected="false"><span class="tab-dot"></span>Plugins &amp; Mods</button>
+            <button type="button" role="tab" class="panel-tab" data-shot="worlds" aria-selected="false"><span class="tab-dot"></span>Worlds</button>
+            <button type="button" role="tab" class="panel-tab" data-shot="backups" aria-selected="false"><span class="tab-dot"></span>Backups</button>
+            <button type="button" role="tab" class="panel-tab" data-shot="store" aria-selected="false"><span class="tab-dot"></span>Store &amp; Credits</button>
+          </div>
+
+          <div class="panel-view">
+            <div class="panel-view-head">
+              <div class="panel-view-copy">
+                <h3 id="panelTitle">Manage &amp; Live Console</h3>
+                <p id="panelDesc">Send console commands, watch real-time logs, and track CPU/RAM telemetry.</p>
+              </div>
+              <span class="panel-path" id="panelPath">/servers/manage</span>
+            </div>
+            <div class="panel-shot">
+              <img id="panelImg" src="assets/pilaris-dashboard-all/shots/manage.png" alt="Pilaris Manage and Live Console" width="2880" height="1620" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FREE TIER & PLR ============ -->
+    <section id="plc-economy" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Free tier &amp; PLR</span>
+          <h2>One-time 72 hours free. Keep it running with PLR.</h2>
+          <p>Every new account gets a one-time 72 hours of starter running credit, no credit card required; once used it does not come back, even if you delete the server. After that, the server runs on PLR, which you earn from optional offers inside the console. Running credit starts at 1.5 PLR/hour for the 2 GB reference server (2 GB RAM, 100% CPU, 10 GB disk); the default 4 GB server (4 GB RAM, 150% CPU, 10 GB disk) costs 2.44 PLR/hour. The console shows the exact hourly price for your server.</p>
+        </div>
+
+        <div class="price-grid reveal">
+          <article class="price-card">
+            <div class="price-head">
+              <div>
+                <h3>Base Game Server</h3>
+                <p>Everything you need to launch a private SMP, co-op world, or test server with full panel access.</p>
+              </div>
+              <span class="game-tag">Starter</span>
+            </div>
+            <div class="price-big">72h <small>starter credit, once per account</small></div>
+            <ul class="price-list">
+              <li><strong>4 GB RAM</strong>, <strong>10 GB Disk</strong>, <strong>150% CPU</strong></li>
+              <li>Full Web File Manager, SFTP &amp; Live Console</li>
+              <li>1-Click Plugins, Worlds &amp; Backups (self-service; not guaranteed - keep your own copies)</li>
+              <li>Hosted on Oracle Cloud infrastructure in Stockholm, Sweden</li>
+              <li>After starter credit, renew with PLR: top up any amount and stack up to 30 days; presets are 1, 3 and 7 days</li>
+            </ul>
+            <a class="btn btn-cream btn-block" href="https://console.pilaris.pro/servers/new">Start Free Server <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+
+          <article class="price-card featured">
+            <div class="price-head">
+              <div>
+                <h3>PLR Running Credit</h3>
+                <p>Choose how you spend your earned PLR coins. Top up any amount, with up to 30 days of credit stacked at once.</p>
+              </div>
+              <span class="game-tag" style="color:#ffcf8e;border-color:rgba(255,181,71,.35);background:rgba(255,181,71,.08)">PLR</span>
+            </div>
+            <div class="price-big">1.5 PLR/h <small>2 GB reference server</small></div>
+            <ul class="price-list">
+              <li><strong>2.44 PLR/hour</strong> on the default 4 GB server (4 GB RAM, 150% CPU, 10 GB disk)</li>
+              <li>2 GB reference: 2 GB RAM, 100% CPU, 10 GB disk at 1.5 PLR/hour</li>
+              <li>Top up any amount and stack up to 30 days of credit; presets are 1, 3 and 7 days</li>
+              <li>A server naps after 15 minutes with no players to save your balance, and wakes when a player joins (usually within about 45 seconds)</li>
+              <li>Optional ways to earn: shortlinks and offerwall quests in the console</li>
+            </ul>
+            <a class="btn btn-accent btn-block" href="https://console.pilaris.pro/store">Open Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+        </div>
+
+        <div class="upgrade-box reveal">
+          <div class="upgrade-copy">
+            <h4 id="plcModeTitle">Permanent Resource Upgrades</h4>
+            <p id="plcModeDesc">Spend PLR once to permanently add RAM, disk space, or CPU to your account's resource pool. The extra resources are account-wide, not tied to one server: they stay with your account and are not lost when you delete a server, so any server you create can use them.</p>
+          </div>
+          <div class="seg" role="tablist" aria-label="Upgrade type">
+            <button type="button" role="tab" id="plcPermBtn" aria-selected="true">Permanent Upgrades</button>
+            <button type="button" role="tab" id="plcRentBtn" aria-selected="false">Weekly Rentals</button>
+          </div>
+        </div>
+
+        <div class="plr-extras reveal">
+          <div class="plr-extra">
+            <h4>Shortlinks</h4>
+            <p>Optional shortlink offers in the dashboard add small amounts of PLR. Completing them is entirely voluntary.</p>
+          </div>
+          <div class="plr-extra">
+            <h4>Offerwall Quests</h4>
+            <p>Optional partner offers, surveys and milestones in the console can add larger amounts of PLR.</p>
+          </div>
+          <div class="plr-extra">
+            <h4>Store &amp; Credits</h4>
+            <p>Manage your PLR balance, add running credit, and upgrade server resources from the Store tab in the console.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESTIMATOR + COMPARISON ============ -->
+    <section id="estimator" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Server sizing</span>
+          <h2>Right-size your server before you deploy.</h2>
+          <p>Not sure how much memory your modpack or player count needs? Use the estimator to get a practical hardware baseline, then launch directly in the Pilaris Console.</p>
+        </div>
+
+        <div class="est-layout reveal">
+          <div class="est-card">
+            <label for="estGame">Minecraft Server Type</label>
+            <select id="estGame">
+              <option value="vanilla">Vanilla / Paper SMP</option>
+              <option value="plugins">Paper with Plugins</option>
+              <option value="modded">Forge / Fabric Modpack</option>
+            </select>
+            <label for="estPlayers">Expected Concurrent Players</label>
+            <select id="estPlayers">
+              <option value="small">2 – 6 players (Friends / Co-op)</option>
+              <option value="medium">6 – 15 players (Community)</option>
+              <option value="large">15+ players (Large SMP)</option>
+            </select>
+            <p style="font-size:12px;color:var(--faint);margin:16px 0 0;line-height:1.6">Flexible Pilaris Credits: top up credits in the Store tab, add RAM or storage as your community grows, and pay the much lower resting rate while a server is asleep.</p>
+          </div>
+          <div class="est-result">
+            <div class="est-result-grid">
+              <div class="est-stat"><span>Recommended RAM</span><strong id="estRam">4 GB (Free)</strong></div>
+              <div class="est-stat"><span>CPU Allocation</span><strong id="estCpu">150% (Free)</strong></div>
+              <div class="est-stat"><span>Disk</span><strong id="estDisk">10 GB (Free)</strong></div>
+            </div>
+            <p id="estNote">Fits comfortably on the Free Starter tier (4 GB RAM · 10 GB Disk · 150% CPU).</p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+              <a class="btn btn-cream" href="https://console.pilaris.pro/servers/new">Launch in Console <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a class="text-link" href="guides/">Guides</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr><th scope="col">Capability</th><th scope="col">Free Starter</th><th scope="col">With PLR Upgrades</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Base Memory (RAM)</td><td>4 GB RAM</td><td>Permanent &amp; Weekly RAM Boosts</td></tr>
+              <tr><td>Storage</td><td>10 GB Disk</td><td>Expandable Disk Allocation</td></tr>
+              <tr><td>CPU Allocation</td><td>150% CPU</td><td>Scalable CPU Cores</td></tr>
+              <tr><td>Server Renewal</td><td>Renew with PLR</td><td>Top up any amount (up to 30 days stacked)</td></tr>
+              <tr><td>Control Panel, SFTP &amp; Backups</td><td>Included (self-service)</td><td>Included (self-service)</td></tr>
+            </tbody>
+          </table>
+          <p class="compare-note">Backups are a self-service feature and are not guaranteed. Keep your own copies of important worlds and data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How free hosting works on Pilaris</span>
+          <h2>Simple from first login to every upgrade.</h2>
+          <p>No credit card. Your first 72 hours are on us - one-time starter credit per account. After that, keep the server online with PLR from the console (from 1.5 PLR/hour; 2.44 PLR/hour on the default 4 GB server), and upgrade whenever your world needs more power.</p>
+        </div>
+        <div class="steps reveal">
+          <article class="step">
+            <div class="step-num">01</div>
+            <h3>Start your server</h3>
+            <p>Sign in with Discord and create a server with <strong>4 GB RAM</strong>, <strong>10 GB Disk</strong>, and <strong>150% CPU</strong>. Your first server gets 72 hours of starter credit (once per account).</p>
+          </article>
+          <article class="step">
+            <div class="step-num">02</div>
+            <h3>Fund your server with PLR</h3>
+            <p>After the one-time 72 starter hours, PLR covers running time and upgrades. Running credit is 1.5 PLR/hour at the 2 GB reference and 2.44 PLR/hour on the default 4 GB server; the console shows your exact rate. Earn PLR from optional shortlinks and offers in the console. A server naps after 15 minutes with no players to save your balance, and wakes when a player joins (usually within about 45 seconds).</p>
+          </article>
+          <article class="step">
+            <div class="step-num">03</div>
+            <h3>Top up any time</h3>
+            <p>Use PLR to add running credit to your server's balance: top up any amount, with up to 30 days of credit stacked at once.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">04</div>
+            <h3>Rent or upgrade permanently</h3>
+            <p>Spend PLR to rent weekly boosts for events or permanently add RAM, Disk, and CPU to your account.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GUIDES ============ -->
+    <section id="guides" class="section">
+      <div class="container">
+        <div class="section-head left reveal" style="display:flex;justify-content:space-between;align-items:flex-end;max-width:none;gap:24px;flex-wrap:wrap">
+          <div style="max-width:680px">
+            <span class="eyebrow">Guides</span>
+            <h2>Learn before you launch.</h2>
+            <p>Practical, honest walkthroughs for running a small Minecraft server - no filler.</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="guides/">All guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="guides-grid reveal">
+          <a class="guide-card" href="guides/free-minecraft-server/">
+            <span>Getting started</span>
+            <h3>Get a free Minecraft server</h3>
+            <p>72-hour starter credit, first login, and keeping it online with PLR.</p>
+            <b>Read the guide →</b>
+          </a>
+          <a class="guide-card" href="guides/minecraft-server-lag/">
+            <span>Performance</span>
+            <h3>Fix Minecraft server lag</h3>
+            <p>TPS, RAM, view distance, heavy plugins and pregen warnings.</p>
+            <b>Read the guide →</b>
+          </a>
+          <a class="guide-card" href="guides/minecraft-server-security/">
+            <span>Administration</span>
+            <h3>Keep your server safe</h3>
+            <p>Whitelist, ops, safe plugins, credentials and backups.</p>
+            <b>Read the guide →</b>
+          </a>
+          <a class="guide-card" href="guides/minecraft-mods-neoforge-forge-fabric/">
+            <span>Mods</span>
+            <h3>Pick a mod loader</h3>
+            <p>Forge, Fabric or NeoForge - and how mods work here.</p>
+            <b>Read the guide →</b>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Frequently asked questions</h2>
+          <p>Everything you need to know about deploying and managing game servers on Pilaris.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>Can I upload my existing world or modpack?</summary>
+            <p>Yes. You can upload existing world folders, plugin configs, or custom server jars using the built-in Web File Manager or via SFTP.</p>
+          </details>
+          <details>
+            <summary>How does DDoS protection work for game traffic?</summary>
+            <p>Our website and panel are behind Cloudflare, which filters web traffic. The Minecraft game port does not have guaranteed always-on L3/L4/L7 mitigation: protection there is best-effort and not guaranteed, in line with the Terms ("as available").</p>
+          </details>
+          <details>
+            <summary>How long does server setup take?</summary>
+            <p>Servers usually start installing right away. A Paper server is normally ready in about a minute; Forge/Fabric modpacks and large worlds can take several minutes, and the first start can take longer while files are downloaded and the world is generated.</p>
+          </details>
+          <details>
+            <summary>Can I switch games or upgrade RAM later?</summary>
+            <p>Yes. You can scale your server's RAM, CPU, and storage from the control panel as your player count or modpack grows, without losing your world data.</p>
+          </details>
+          <details>
+            <summary>Are backups included?</summary>
+            <p>Backups are a self-service feature, not a guaranteed one. You can create a snapshot before risky changes and restore it from the Backups tab, but backup features and retention may change or be withdrawn, and no backup is guaranteed to be kept. Keep your own copies of anything important.</p>
+          </details>
+          <details>
+            <summary>Is the 72-hour starter credit a repeating trial?</summary>
+            <p>No. It is one-time 72 hours of running credit per account, not per server. Once used it does not come back, even if you delete the server; later servers start at zero until you top up PLR.</p>
+          </details>
+          <details>
+            <summary>Why does Discord sign-in ask to join a server?</summary>
+            <p>Sign-in needs only your Discord identity and email address. The extra server-join permission (<code>guilds.join</code>) is used only to add you to the official Pilaris Discord community server. You can leave it at any time without losing your Pilaris account.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <h2>Ready to launch your next world?</h2>
+          <p>Open the Pilaris Console and pick your game. Most Paper servers are ready in about a minute; modpacks can take several minutes.</p>
+          <div class="cta-actions">
+            <a class="btn btn-cream btn-lg" href="https://console.pilaris.pro/servers/new">Open Pilaris Console <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn-ghost btn-lg" href="https://discord.gg/Vsujk4cq5G" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Pilaris home">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M8 26V9.5l5-1.7V26H8Z" fill="#f3ede8"/><path d="M18 26V5l5-1.7V26h-5Z" fill="#f3ede8"/></svg>
+            </span>
+            Pilaris
+          </a>
+          <p>Free Minecraft hosting with self-service backups and a unified control panel.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#games">Games</a>
+          <a href="#panel">Control Panel</a>
+          <a href="#plc-economy">Free Tier &amp; PLR</a>
+          <a href="#features">Server Tools</a>
+          <a href="https://console.pilaris.pro/docs">Docs</a>
+          <a href="https://status.pilaris.pro/">Status</a>
+          <a href="https://discord.gg/Vsujk4cq5G" target="_blank" rel="noopener noreferrer">Community</a>
+          <a href="guides/">Guides</a>
+          <a href="about/">About</a>
+          <a href="contact/">Contact</a>
+          <a href="privacy/">Privacy</a>
+          <a href="terms/">Terms</a>
+          <a href="acceptable-use/">Acceptable Use</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Pilaris. All rights reserved.</span>
+        <button type="button" data-cookie-settings>Cookie settings</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie consent banner (managed by assets/consent.js) -->
+  <aside id="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc" hidden>
+    <h2 id="cookie-title">Cookies and advertising</h2>
+    <p id="cookie-desc">We use essential storage to run this site. With your consent, we may also use cookies for advertising and measurement (including Google AdSense). Read our <a href="privacy/">Privacy Policy</a> and <a href="terms/">Terms</a>.</p>
+    <div class="cookie-actions">
+      <button type="button" data-cookie-choice="essential">Only essential</button>
+      <button type="button" data-cookie-choice="all">Accept all</button>
+    </div>
+  </aside>
+
+  <script src="assets/landing.js" defer></script>
+  <script src="assets/consent.js" defer></script>
+</body>
+</html>

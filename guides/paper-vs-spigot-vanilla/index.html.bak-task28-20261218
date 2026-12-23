@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper vs. Spigot vs. Vanilla Minecraft Server Software | Pilaris Guides</title>
+  <meta name="description" content="Paper, Spigot or Vanilla: compared for plugins, performance and player requirements — plus when Fabric or Forge modpacks are the right choice instead." />
+  <link rel="canonical" href="https://www.pilaris.pro/guides/paper-vs-spigot-vanilla/" />
+  <meta property="og:url" content="https://www.pilaris.pro/guides/paper-vs-spigot-vanilla/" />
+  <meta property="og:title" content="Paper vs. Spigot vs. Vanilla | Pilaris Guides" />
+  <meta property="og:description" content="Which Minecraft server software should you pick? Plugins, performance, and what your players need to install." />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080A'/%3E%3Cpath d='M10 25V9.5l4.5-1.5V25H10Z' fill='%23fff'/%3E%3Cpath d='M18 25V5l4.5-1.5V25H18Z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: { obsidian: '#07080A', surface: '#0F1115', ink: '#F9FAFB' }
+        }
+      }
+    };
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Paper vs. Spigot vs. Vanilla: Which Minecraft Server Software Should You Pick?","description":"Comparing Vanilla, Spigot and Paper for plugins and performance, and when Fabric or Forge modpacks are the right choice.","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"Pilaris","url":"https://www.pilaris.pro/"},"publisher":{"@type":"Organization","name":"Pilaris","url":"https://www.pilaris.pro/","logo":{"@type":"ImageObject","url":"https://www.pilaris.pro/assets/pilaris-wordmark.png"}},"mainEntityOfPage":"https://www.pilaris.pro/guides/paper-vs-spigot-vanilla/"}
+  </script>
+  <style>
+    html { scroll-padding-top: 6rem; }
+    ::selection { background: #F9FAFB; color: #07080A; }
+  </style>
+</head>
+<body class="overflow-x-hidden bg-obsidian font-sans text-ink antialiased">
+  <div class="relative isolate overflow-hidden border-b border-white/5">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#182030] via-[#171922] to-obsidian"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.08),transparent_55%)]"></div>
+    </div>
+    <header class="relative z-40">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5">
+        <a href="/" class="flex shrink-0 items-center" aria-label="Pilaris home">
+          <img src="/assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto sm:h-7" />
+        </a>
+        <nav class="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-2 backdrop-blur-md md:flex" aria-label="Primary">
+          <a href="/guides/" class="rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:bg-white/5">Guides</a>
+          <a href="/about/" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">About</a>
+          <a href="/contact/" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Contact</a>
+          <a href="https://console.pilaris.pro/docs" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Docs</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="/guides/" class="hidden text-[13px] font-medium text-gray-300 transition hover:text-white sm:inline-flex">All guides</a>
+          <a href="https://console.pilaris.pro" class="rounded-full bg-white px-5 py-2 text-[13px] font-semibold text-obsidian transition hover:bg-gray-200">Get started</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="relative z-10 mx-auto max-w-7xl px-6 pb-14 pt-8 sm:pb-20 sm:pt-14">
+      <div class="mx-auto max-w-3xl">
+        <p class="text-[11px] font-medium text-gray-400"><a href="/guides/" class="hover:text-white">Guides</a> <span class="mx-1 text-gray-600">/</span> Server software</p>
+        <h1 class="mt-4 font-serif text-5xl leading-[1.05] tracking-[-0.03em] text-white sm:text-6xl">Paper vs. Spigot vs. Vanilla: which should you pick?</h1>
+        <p class="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-gray-400 sm:text-lg">The server software you choose at creation decides whether you can use plugins, how well the server performs, and what your players need to install. Here's how the three Java options compare.</p>
+        <p class="mt-4 font-mono text-xs text-gray-500">Last updated: December 15, 2026</p>
+      </div>
+    </section>
+  </div>
+
+  <main class="mx-auto max-w-7xl px-6 py-12 sm:py-16">
+    <article class="mx-auto max-w-3xl space-y-10 text-[15px] leading-7 text-gray-300">
+      <section class="space-y-3">
+        <h2 class="text-xl font-semibold tracking-tight text-white">The short answer</h2>
+        <p>Want plugins — claims protection, homes, economy, mini-games? Pick <strong class="text-white">Paper</strong>. Want the purest possible survival experience exactly as Mojang ships it, with nothing added? Pick <strong class="text-white">Vanilla</strong>. <strong class="text-white">Spigot</strong> sits in between: it supports the classic plugin ecosystem, but Paper runs those same plugins with better performance, which is why most new plugin servers choose Paper. If you want mods that change the game itself — new blocks, dimensions, machines — none of the three is right; you need a Fabric or Forge modpack instead.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">At a glance</h2>
+        <div class="overflow-x-auto rounded-xl border border-white/10">
+          <table class="w-full min-w-[560px] text-left text-sm">
+            <thead>
+              <tr class="border-b border-white/10 bg-white/5 text-white">
+                <th class="px-4 py-3 font-medium"></th>
+                <th class="px-4 py-3 font-medium">Vanilla</th>
+                <th class="px-4 py-3 font-medium">Spigot</th>
+                <th class="px-4 py-3 font-medium">Paper</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-gray-400">
+              <tr><td class="px-4 py-3 text-white">Plugins</td><td class="px-4 py-3">None</td><td class="px-4 py-3">Yes (Bukkit/Spigot API)</td><td class="px-4 py-3">Yes — Spigot plugins plus Paper-native ones</td></tr>
+              <tr><td class="px-4 py-3 text-white">Performance</td><td class="px-4 py-3">Baseline</td><td class="px-4 py-3">Modest improvements over Vanilla</td><td class="px-4 py-3">Best of the three: optimized ticking, per-player view distance, extra config controls</td></tr>
+              <tr><td class="px-4 py-3 text-white">Players must install</td><td class="px-4 py-3">Nothing</td><td class="px-4 py-3">Nothing</td><td class="px-4 py-3">Nothing</td></tr>
+              <tr><td class="px-4 py-3 text-white">Best for</td><td class="px-4 py-3">Pure SMP with friends</td><td class="px-4 py-3">Plugin servers built on classic Spigot plugins</td><td class="px-4 py-3">Most plugin servers and public SMPs</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">Vanilla: exactly as Mojang made it</h2>
+        <p>The Vanilla edition runs Mojang's official server jar with no modifications. Gameplay, mob behaviour, redstone quirks and balancing are precisely the standard experience, and there is nothing for players to install. The trade-off is a hard ceiling: no plugins at all, so no land claiming, no economy, no teleport commands beyond what the game itself offers. Choose Vanilla if your group specifically wants an untouched world.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">Spigot: the classic plugin platform</h2>
+        <p>Spigot builds on Bukkit's plugin API and adds a layer of performance and configuration improvements over Vanilla. An enormous catalogue of plugins — protection, permissions, economy, chat, mini-games — is built for Spigot, and plugin servers have run on it for over a decade. If your must-have plugin is Spigot-only and hasn't been updated for Paper, Spigot remains a safe home for it.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">Paper: Spigot-compatible, faster</h2>
+        <p>Paper is a fork of Spigot focused on performance and server-owner controls. Crucially, <strong class="text-white">almost every Spigot plugin runs on Paper unchanged</strong>, while some newer or performance-oriented plugins use Paper's own API and will not run on Spigot. Paper also exposes settings Spigot doesn't — such as reducing view distance per player — that help a lot on shared servers. Unless you have a specific Spigot-only requirement, Paper is the better default for a plugin server.</p>
+        <p>One caution: a small number of plugins behave differently on Paper because of its performance changes (for example, occasional deliberate vanilla “quirks” being optimized). Check a plugin's page for Paper support before building a world around it.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">What about mods? Fabric and Forge</h2>
+        <p>Plugins run only on the server and never change what players see in their game beyond server-provided content. Mods change the game itself — new blocks, items, dimensions, mechanics — and most must be installed on <strong class="text-white">both</strong> the server and every player's client, in matching versions. That's the Fabric/Forge route, typically via a modpack. Pilaris offers both loaders; pick whichever your pack expects, and give it proper RAM — see our <a href="/guides/minecraft-ram-guide/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">RAM guide</a> for sizing.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">Choosing on Pilaris</h2>
+        <p>At server creation you pick the edition first, then the Minecraft version; the location is currently Stockholm, Sweden (our only location). Match all three to what your plugins or pack expect: a plugin built for a different game version will usually fail to load, and the console's last error lines will say so. The safest path is choosing correctly up front. Changing loaders later is not a simple toggle — <a href="/guides/plugins-and-mods/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">back up first, change one thing at a time, and restart to test</a>. If you're unsure, ask in our <a href="/contact/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">community</a> before creating.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">Frequently asked questions</h2>
+        <h3 class="pt-2 font-medium text-white">Can Paper run Spigot plugins?</h3>
+        <p>Almost always, yes — Paper is designed to be compatible with the Spigot plugin API. Plugins advertised as “Paper” may additionally use Paper-only features.</p>
+        <h3 class="pt-2 font-medium text-white">Can Spigot run Paper-only plugins?</h3>
+        <p>No. If a plugin requires the Paper API, it needs a Paper server.</p>
+        <h3 class="pt-2 font-medium text-white">Do plugins require players to install anything?</h3>
+        <p>No. Plugins are server-side only; players join with an ordinary Minecraft client. Mods are the opposite — players generally need the same mods installed.</p>
+        <h3 class="pt-2 font-medium text-white">Which is best for a small friends-and-family server?</h3>
+        <p>Paper, even if you install only two or three plugins (like a homes or claims plugin). It costs nothing extra in resources and leaves every door open.</p>
+      </section>
+
+      <section class="rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
+        <h2 class="text-lg font-semibold tracking-tight text-white">Spin up your server</h2>
+        <p class="mt-2 text-sm leading-relaxed text-gray-400">Pick Vanilla, Paper, Spigot, Fabric, Forge or Bedrock at creation — you can always add plugins or mods afterwards.</p>
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+          <a href="https://console.pilaris.pro" class="inline-flex h-11 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-obsidian transition hover:bg-gray-200">Deploy a server</a>
+          <a href="/guides/plugins-and-mods/" class="inline-flex h-11 items-center justify-center rounded-full border border-white/15 px-6 text-sm font-medium text-white transition hover:bg-white/10">Next: plugins &amp; mods</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="border-t border-white/5 bg-obsidian">
+    <div class="mx-auto max-w-7xl px-6 py-10">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <img src="/assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto opacity-90" />
+          <p class="mt-3 text-xs text-gray-400">&copy; 2026 Pilaris. All rights reserved. Not affiliated with any of the games mentioned.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-400">
+          <a href="/guides/" class="text-white">Guides</a>
+          <a href="/about/" class="transition hover:text-white">About</a>
+          <a href="/contact/" class="transition hover:text-white">Contact</a>
+          <a href="/privacy/" class="transition hover:text-white">Privacy</a>
+          <a href="/terms/" class="transition hover:text-white">Terms</a>
+          <a href="/acceptable-use/" class="transition hover:text-white">Acceptable Use</a>
+          <a href="/" class="transition hover:text-white">Home</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

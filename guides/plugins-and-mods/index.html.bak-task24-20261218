@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Install Plugins and Mods on a Minecraft Server | Pilaris Guides</title>
+  <meta name="description" content="How to install plugins (Paper/Spigot) and mods (Fabric/Forge) from the Pilaris panel: match versions, back up first, restart, and read the console when something fails." />
+  <link rel="canonical" href="https://www.pilaris.pro/guides/plugins-and-mods/" />
+  <meta property="og:url" content="https://www.pilaris.pro/guides/plugins-and-mods/" />
+  <meta property="og:title" content="How to Install Plugins and Mods | Pilaris Guides" />
+  <meta property="og:description" content="Step-by-step plugin and mod installation in the Pilaris panel — plus troubleshooting when something won't load." />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080A'/%3E%3Cpath d='M10 25V9.5l4.5-1.5V25H10Z' fill='%23fff'/%3E%3Cpath d='M18 25V5l4.5-1.5V25H18Z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: { obsidian: '#07080A', surface: '#0F1115', ink: '#F9FAFB' }
+        }
+      }
+    };
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"How to Install Plugins and Mods on a Minecraft Server","description":"Step-by-step plugin and mod installation from the Pilaris panel, with version matching, backups and console troubleshooting.","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"Pilaris","url":"https://www.pilaris.pro/"},"publisher":{"@type":"Organization","name":"Pilaris","url":"https://www.pilaris.pro/","logo":{"@type":"ImageObject","url":"https://www.pilaris.pro/assets/pilaris-wordmark.png"}},"mainEntityOfPage":"https://www.pilaris.pro/guides/plugins-and-mods/"}
+  </script>
+  <style>
+    html { scroll-padding-top: 6rem; }
+    ::selection { background: #F9FAFB; color: #07080A; }
+  </style>
+</head>
+<body class="overflow-x-hidden bg-obsidian font-sans text-ink antialiased">
+  <div class="relative isolate overflow-hidden border-b border-white/5">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#182030] via-[#171922] to-obsidian"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.08),transparent_55%)]"></div>
+    </div>
+    <header class="relative z-40">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5">
+        <a href="/" class="flex shrink-0 items-center" aria-label="Pilaris home">
+          <img src="/assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto sm:h-7" />
+        </a>
+        <nav class="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-2 backdrop-blur-md md:flex" aria-label="Primary">
+          <a href="/guides/" class="rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:bg-white/5">Guides</a>
+          <a href="/about/" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">About</a>
+          <a href="/contact/" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Contact</a>
+          <a href="https://console.pilaris.pro/docs" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Docs</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="/guides/" class="hidden text-[13px] font-medium text-gray-300 transition hover:text-white sm:inline-flex">All guides</a>
+          <a href="https://console.pilaris.pro" class="rounded-full bg-white px-5 py-2 text-[13px] font-semibold text-obsidian transition hover:bg-gray-200">Get started</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="relative z-10 mx-auto max-w-7xl px-6 pb-14 pt-8 sm:pb-20 sm:pt-14">
+      <div class="mx-auto max-w-3xl">
+        <p class="text-[11px] font-medium text-gray-400"><a href="/guides/" class="hover:text-white">Guides</a> <span class="mx-1 text-gray-600">/</span> Plugins &amp; mods</p>
+        <h1 class="mt-4 font-serif text-5xl leading-[1.05] tracking-[-0.03em] text-white sm:text-6xl">How to install plugins and mods</h1>
+        <p class="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-gray-400 sm:text-lg">Plugins for Paper and Spigot servers, mods for Fabric and Forge — the same careful routine both times: back up, match versions, install, restart, and read the console.</p>
+        <p class="mt-4 font-mono text-xs text-gray-500">Last updated: December 15, 2026</p>
+      </div>
+    </section>
+  </div>
+
+  <main class="mx-auto max-w-7xl px-6 py-12 sm:py-16">
+    <article class="mx-auto max-w-3xl space-y-10 text-[15px] leading-7 text-gray-300">
+      <section class="space-y-3">
+        <h2 class="text-xl font-semibold tracking-tight text-white">Plugins vs. mods: which tab do you need?</h2>
+        <p><strong class="text-white">Plugins</strong> run only on the server (Paper or Spigot editions) and add behaviour — protection, economies, mini-games, admin tools — without players installing anything. <strong class="text-white">Mods</strong> run on Fabric or Forge servers, change the game itself, and generally must be installed by players too, in exactly matching versions. Using the wrong tab for your edition is the most common beginner mistake: the panel only shows the Plugins tab on plugin servers and the Mods tab on modded ones, so if you don't see the tab you expect, your server was created with a different edition.</p>
+        <p>Not sure which edition you picked, or should have picked? Our <a href="/guides/paper-vs-spigot-vanilla/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Paper vs. Spigot vs. Vanilla guide</a> explains the choice.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">Before you install anything</h2>
+        <ol class="list-decimal space-y-2 pl-5">
+          <li><strong class="text-white">Take a backup.</strong> From the server's Backups page, create a snapshot before adding or changing plugins and mods. If the new addition breaks startup, you can restore and be back in minutes.</li>
+          <li><strong class="text-white">Match the version.</strong> The plugin or mod must support both your loader (Paper/Spigot/Fabric/Forge) and your exact Minecraft version. The listing states supported versions — check before installing.</li>
+          <li><strong class="text-white">Check dependencies.</strong> Many plugins and mods require a framework (for example Fabric API for most Fabric mods). The listing's requirements section names them; install dependencies first.</li>
+          <li><strong class="text-white">Use trusted sources only.</strong> Install from the panel's built-in Modrinth/Spigot search, or upload jars from the project's official page. Random re-uploads are a common way servers get compromised.</li>
+        </ol>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">Installing a plugin (Paper or Spigot)</h2>
+        <ol class="list-decimal space-y-2 pl-5">
+          <li>Open your server and go to the <strong class="text-white">Plugins</strong> page.</li>
+          <li>Search Modrinth or Spigot for the plugin, and open its page to confirm compatibility with your loader and Minecraft version.</li>
+          <li>Install it, then <strong class="text-white">restart the server</strong> from the power controls — plugins are only loaded at startup.</li>
+          <li>Watch the <strong class="text-white">Console</strong> during startup. A healthy plugin logs that it enabled; problems are named there, usually with the exact file or setting at fault.</li>
+          <li>Configure it via the files the plugin generates (typically under <span class="font-mono text-sm text-gray-200">plugins/&lt;name&gt;/</span> in the File Manager), then restart again — most plugins only read their config at startup.</li>
+        </ol>
+        <p>Change one thing at a time and restart between additions. If a server with twenty new plugins won't start, nobody knows which one did it; if you add them one by one, you always do.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">Installing a mod (Fabric or Forge)</h2>
+        <ol class="list-decimal space-y-2 pl-5">
+          <li>Open your server and go to the <strong class="text-white">Mods</strong> page.</li>
+          <li>Search Modrinth, filter by your loader (Fabric or Forge) and Minecraft version, and install any required dependencies the listing names.</li>
+          <li><strong class="text-white">Restart the server</strong> and confirm a clean startup in the console.</li>
+          <li><strong class="text-white">Install the same mods, same versions, on the client</strong> of every player who joins — unless the mod explicitly says it is server-only. A mismatch here is the classic “failed to connect” error.</li>
+        </ol>
+        <p>For full modpacks, install the pack's mods as a set (or upload the pack's server files via the File Manager / SFTP) rather than picking mods one by one, and make sure the pack's loader and version match what you selected when creating the server. Give large packs realistic RAM first — see the <a href="/guides/minecraft-ram-guide/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">RAM guide</a>.</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">When something won't load</h2>
+        <div class="overflow-x-auto rounded-xl border border-white/10">
+          <table class="w-full min-w-[520px] text-left text-sm">
+            <thead>
+              <tr class="border-b border-white/10 bg-white/5 text-white">
+                <th class="px-4 py-3 font-medium">Symptom</th>
+                <th class="px-4 py-3 font-medium">Likely cause &amp; fix</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-gray-400">
+              <tr><td class="px-4 py-3 text-white">Plugin “does not exist” / isn't in the list</td><td class="px-4 py-3">Wrong edition, or server not restarted since installing. Restart from the power controls and re-check the console.</td></tr>
+              <tr><td class="px-4 py-3 text-white">Server crashes on startup after an install</td><td class="px-4 py-3">Wrong loader or game version, missing dependency, or a conflicting plugin/mod. Read the last console errors, remove the newest addition, and restore your backup if needed.</td></tr>
+              <tr><td class="px-4 py-3 text-white">Players get mod-mismatch errors</td><td class="px-4 py-3">Client and server mod sets differ. Reinstall the identical pack/versions on both sides.</td></tr>
+              <tr><td class="px-4 py-3 text-white">Plugin installed but settings don't change</td><td class="px-4 py-3">Config edited while running, or wrong config file. Stop the server, edit under <span class="font-mono text-xs">plugins/&lt;name&gt;/</span>, start again.</td></tr>
+              <tr><td class="px-4 py-3 text-white">Lag got worse after adding plugins</td><td class="px-4 py-3">One of the new additions is heavy per tick, or RAM/CPU is now the limit. Disable the newest plugin to test, and check live usage in Statistics.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The console is your best friend: the last lines before a crash almost always name the mod, plugin or config file responsible. Search that exact error before changing anything else, and if you're stuck, ask in our <a href="/contact/" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">community</a> with those lines pasted (never share passwords or tokens).</p>
+      </section>
+
+      <section class="space-y-3 border-t border-white/10 pt-8">
+        <h2 class="text-xl font-semibold tracking-tight text-white">Frequently asked questions</h2>
+        <h3 class="pt-2 font-medium text-white">Do players need plugins installed?</h3>
+        <p>No. Plugins are server-side only — players join with a normal Minecraft client.</p>
+        <h3 class="pt-2 font-medium text-white">Do players need mods installed?</h3>
+        <p>Usually yes: the same mods, same versions, on their client — unless the mod is explicitly server-only.</p>
+        <h3 class="pt-2 font-medium text-white">Can I add a plugin to a Vanilla server?</h3>
+        <p>No, Vanilla supports no plugins or mods. Create the server as Paper (plugins) or Fabric/Forge (mods) instead.</p>
+        <h3 class="pt-2 font-medium text-white">How do I remove a plugin or mod?</h3>
+        <p>Stop the server, remove or disable it from the Plugins/Mods page (or the mods/plugins folder in the File Manager), and start again. If the server misbehaves afterward, restore the backup you took first.</p>
+      </section>
+
+      <section class="rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
+        <h2 class="text-lg font-semibold tracking-tight text-white">Back up, install, restart, check the console</h2>
+        <p class="mt-2 text-sm leading-relaxed text-gray-400">That's the whole routine — and with a backup in place, you can experiment freely.</p>
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+          <a href="https://console.pilaris.pro" class="inline-flex h-11 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-obsidian transition hover:bg-gray-200">Open the console</a>
+          <a href="/guides/minecraft-ram-guide/" class="inline-flex h-11 items-center justify-center rounded-full border border-white/15 px-6 text-sm font-medium text-white transition hover:bg-white/10">Size your RAM first</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="border-t border-white/5 bg-obsidian">
+    <div class="mx-auto max-w-7xl px-6 py-10">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <img src="/assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto opacity-90" />
+          <p class="mt-3 text-xs text-gray-400">&copy; 2026 Pilaris. All rights reserved. Not affiliated with any of the games mentioned.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-400">
+          <a href="/guides/" class="text-white">Guides</a>
+          <a href="/about/" class="transition hover:text-white">About</a>
+          <a href="/contact/" class="transition hover:text-white">Contact</a>
+          <a href="/privacy/" class="transition hover:text-white">Privacy</a>
+          <a href="/terms/" class="transition hover:text-white">Terms</a>
+          <a href="/acceptable-use/" class="transition hover:text-white">Acceptable Use</a>
+          <a href="/" class="transition hover:text-white">Home</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

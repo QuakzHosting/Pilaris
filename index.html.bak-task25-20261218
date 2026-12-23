@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilaris | Minecraft Server Hosting</title>
+  <meta name="description" content="Minecraft server hosting with a one-time 72-hour starter credit per account on 4 GB RAM, 10 GB Disk, and 150% CPU. Keep it running with PLR from 1.5 PLR/hour." />
+  <link rel="canonical" href="https://www.pilaris.pro/" />
+  <meta property="og:url" content="https://www.pilaris.pro/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pilaris | Free Minecraft Server Hosting" />
+  <meta property="og:description" content="Start a Minecraft server with one-time 72 hours of starter credit on 4 GB RAM, 10 GB Disk, and 150% CPU. Renew and upgrade with PLR." />
+  <meta property="og:image" content="https://www.pilaris.pro/assets/pilaris-dashboard-all/shots/dashboard.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080A'/%3E%3Cpath d='M10 25V9.5l4.5-1.5V25H10Z' fill='%23fff'/%3E%3Cpath d='M18 25V5l4.5-1.5V25H18Z' fill='%23fff'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.pilaris.pro/#organization",
+        "name": "Pilaris",
+        "url": "https://www.pilaris.pro/",
+        "logo": "https://www.pilaris.pro/assets/pilaris-wordmark.png",
+        "sameAs": ["https://discord.gg/Vsujk4cq5G"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.pilaris.pro/#website",
+        "name": "Pilaris",
+        "url": "https://www.pilaris.pro/",
+        "publisher": { "@id": "https://www.pilaris.pro/#organization" },
+        "description": "Minecraft server hosting with a one-time 72-hour starter credit per account on 4 GB RAM, 10 GB Disk, and 150% CPU."
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            obsidian: '#07080A',
+            surface: '#0F1115',
+            ink: '#F9FAFB',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-padding-top: 6rem; }
+    ::selection { background: #F9FAFB; color: #07080A; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #07080A; }
+    ::-webkit-scrollbar-thumb { background: #23262E; border-radius: 9999px; border: 2px solid #07080A; }
+    ::-webkit-scrollbar-thumb:hover { background: #343841; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+
+<body class="overflow-x-hidden bg-obsidian font-sans text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-obsidian">Skip to content</a>
+
+  <!-- ============ HERO ============ -->
+  <div id="top" class="relative isolate overflow-hidden">
+    <!-- Atmospheric backdrop -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1250px]" aria-hidden="true">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#182030] via-[#2E2633] to-[#07080A]"></div>
+      <div class="absolute inset-x-0 bottom-0 top-[20%] bg-cover bg-center opacity-50"
+           style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2400&q=80'); -webkit-mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 30%, black 55%, rgba(0,0,0,0.6) 82%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 30%, black 55%, rgba(0,0,0,0.6) 82%, transparent 100%);"></div>
+      <div class="absolute inset-x-0 bottom-0 top-[20%] bg-gradient-to-b from-[#182030]/60 via-[#2E2633]/35 to-[#07080A]/95"></div>
+      <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#07080A] via-[#07080A]/80 to-transparent"></div>
+    </div>
+
+    <!-- Floating navbar -->
+    <header class="relative z-40">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5">
+        <a href="#top" class="flex shrink-0 items-center" aria-label="Pilaris home">
+          <img src="assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto sm:h-7" />
+        </a>
+
+        <nav class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-2 backdrop-blur-md lg:flex" aria-label="Primary">
+          <a href="#games" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Games</a>
+          <a href="#panel" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Control Panel</a>
+          <a href="#plc-economy" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Free Tier &amp; PLR</a>
+          <a href="#features" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Server Tools</a>
+          <a href="guides/" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Guides</a>
+          <a href="https://console.pilaris.pro/docs" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Docs</a>
+          <a href="https://status.pilaris.pro/" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-gray-300 transition hover:bg-white/5 hover:text-white">Status</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden items-center gap-5 md:flex">
+            <a href="https://console.pilaris.pro" class="text-[13px] font-medium text-gray-300 transition hover:text-white">Console login</a>
+            <a href="https://console.pilaris.pro/servers/new" class="rounded-full bg-white px-5 py-2 text-[13px] font-semibold text-obsidian transition hover:bg-gray-200">Deploy server</a>
+          </div>
+
+          <button id="menuBtn" type="button" class="relative grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+            <span data-menu-icon class="absolute inset-0 grid place-items-center"><i data-lucide="menu" class="size-4" aria-hidden="true"></i></span>
+            <span data-close-icon class="absolute inset-0 hidden place-items-center"><i data-lucide="x" class="size-4" aria-hidden="true"></i></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="mx-4 hidden rounded-2xl border border-white/10 bg-obsidian/95 p-4 backdrop-blur-xl lg:hidden">
+        <nav class="flex flex-col" aria-label="Mobile">
+          <a href="#games" class="rounded-lg px-3 py-2.5 text-sm text-gray-300 hover:bg-white/5 hover:text-white">Games</a>
+          <a href="#panel" class="rounded-lg px-3 py-2.5 text-sm text-gray-300 hover:bg-white/5 hover:text-white">Control Panel</a>
+          <a href="#plc-economy" class="rounded-lg px-3 py-2.5 text-sm text-gray-300 hover:bg-white/5 hover:text-white">Free Tier &amp; PLR</a>
+          <a href="#features" class="rounded-lg px-3 py-2.5 text-sm text-gray-300 hover:bg-white/5 hover:text-white">Server Tools</a>
+          <a href="guides/" class="rounded-lg px-3 py-2.5 text-sm text-gray-300 hover:bg-white/5 hover:text-white">Guides</a>
+          <a href="https://console.pilaris.pro/docs" class="rounded-lg px-3 py-2.5 text-sm text-gray-300 hover:bg-white/5 hover:text-white">Docs</a>
+          <a href="https://status.pilaris.pro/" class="rounded-lg px-3 py-2.5 text-sm text-gray-300 hover:bg-white/5 hover:text-white">Status</a>
+        </nav>
+        <div class="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+          <a href="https://console.pilaris.pro" class="rounded-full border border-white/15 px-4 py-2.5 text-center text-sm font-medium text-white">Console login</a>
+          <a href="https://console.pilaris.pro/servers/new" class="rounded-full bg-white px-4 py-2.5 text-center text-sm font-semibold text-obsidian">Deploy server</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero copy + real dashboard showcase -->
+    <main id="main" class="relative z-10">
+      <section class="px-6 pt-10 sm:pt-16">
+        <div class="mx-auto max-w-7xl">
+          <div class="flex justify-center">
+            <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 backdrop-blur-md">
+              <span class="relative flex size-1.5">
+                <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+                <span class="relative inline-flex size-1.5 rounded-full bg-emerald-400"></span>
+              </span>
+              <span class="text-xs font-medium text-gray-300">4 GB RAM · 10 GB Disk · 150% CPU · one-time 72h starter credit</span>
+            </div>
+          </div>
+
+          <h1 class="mx-auto mt-7 max-w-4xl text-balance text-center font-serif text-5xl leading-[1.06] tracking-[-0.03em] text-white sm:text-6xl md:text-7xl">
+            Game servers built for high tick rates, modpacks, and smooth gameplay.
+          </h1>
+
+          <p class="mx-auto mt-5 max-w-2xl text-pretty text-center text-base leading-relaxed text-gray-300 sm:text-lg">
+            Start a Minecraft server with one-time 72 hours of starter credit on 4 GB RAM, 10 GB Disk, and 150% CPU. Manage files, plugins, worlds, and self-service backups from one console.
+          </p>
+
+          <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a href="https://console.pilaris.pro/servers/new" class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-obsidian shadow-lg transition hover:bg-gray-200 active:scale-[0.98]">
+              Deploy a game server
+              <i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i>
+            </a>
+            <a href="#panel" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/10">
+              <i data-lucide="layout-dashboard" class="size-4 text-gray-300" aria-hidden="true"></i>
+              Tour the control panel
+            </a>
+          </div>
+
+          <!-- Real Dashboard Screenshot Frame -->
+          <div class="relative mx-auto mt-14 max-w-6xl">
+            <div class="overflow-hidden rounded-2xl border border-white/15 bg-surface shadow-2xl">
+              <div class="flex items-center justify-between border-b border-white/10 bg-[#0B0D11] px-4 py-3">
+                <div class="flex items-center gap-2">
+                  <span class="size-2.5 rounded-full bg-white/15"></span>
+                  <span class="size-2.5 rounded-full bg-white/15"></span>
+                  <span class="size-2.5 rounded-full bg-white/15"></span>
+                </div>
+                <div class="flex items-center gap-2 rounded-md border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-gray-400">
+                  <i data-lucide="lock" class="size-3 text-emerald-400" aria-hidden="true"></i>
+                  console.pilaris.pro
+                </div>
+                <div class="hidden items-center gap-1.5 text-xs text-gray-400 sm:flex">
+                  <span class="size-1.5 rounded-full bg-emerald-400"></span>
+                  Live Console
+                </div>
+              </div>
+              <img
+                src="assets/pilaris-dashboard-all/shots/dashboard.png"
+                alt="Pilaris Game Hosting Control Panel Dashboard"
+                class="block w-full object-cover object-top"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SUPPORTED GAMES SHOWCASE ============ -->
+      <section id="games" class="mx-auto max-w-7xl px-6 py-20 sm:py-28">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div class="max-w-2xl">
+            <h2 class="font-serif text-4xl tracking-tight text-white sm:text-5xl">
+              Built for Minecraft. More games coming soon.
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-gray-400">
+              Minecraft (Java &amp; Bedrock) is live today with 1-click modpacks and plugins. Additional titles are on the roadmap—select any card to preview.
+            </p>
+          </div>
+          <a href="https://console.pilaris.pro/servers/new" class="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-white transition hover:text-gray-300">
+            View all games in console
+            <i data-lucide="arrow-up-right" class="size-4" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="mt-12 grid gap-8 lg:grid-cols-12">
+          <!-- Game selector grid -->
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:col-span-7" role="tablist" aria-label="Supported games">
+            <button type="button" role="tab" aria-selected="true" data-game="minecraft" class="game-card group relative overflow-hidden rounded-xl border border-white/30 bg-surface text-left transition hover:border-white/40 focus:outline-none focus:ring-2 focus:ring-white/40">
+              <div class="flex h-28 w-full items-center justify-center overflow-hidden bg-obsidian/60 p-4">
+                <img src="assets/games/minecraft.png" alt="Minecraft" class="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-105" />
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-semibold text-white">Minecraft</span>
+                  <span class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-gray-300">Java &amp; Bedrock</span>
+                </div>
+                <p class="mt-1 text-xs text-gray-400">Paper, Forge, Fabric, Modpacks</p>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-disabled="true" disabled data-game="rust" class="game-card group relative cursor-not-allowed overflow-hidden rounded-xl border border-white/10 bg-surface/60 text-left opacity-55">
+              <div class="flex h-28 w-full items-center justify-center overflow-hidden bg-obsidian/60 p-4">
+                <img src="assets/games/rust.png" alt="Rust" class="max-h-full max-w-full object-contain grayscale" />
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-semibold text-white">Rust</span>
+                  <span class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-gray-300">Coming Soon</span>
+                </div>
+                <p class="mt-1 text-xs text-gray-400">On the roadmap</p>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-disabled="true" disabled data-game="palworld" class="game-card group relative cursor-not-allowed overflow-hidden rounded-xl border border-white/10 bg-surface/60 text-left opacity-55">
+              <div class="flex h-28 w-full items-center justify-center overflow-hidden bg-obsidian/60 p-4">
+                <img src="assets/games/palworld.png" alt="Palworld" class="max-h-full max-w-full object-contain grayscale" />
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-semibold text-white">Palworld</span>
+                  <span class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-gray-300">Coming Soon</span>
+                </div>
+                <p class="mt-1 text-xs text-gray-400">On the roadmap</p>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-disabled="true" disabled data-game="valheim" class="game-card group relative cursor-not-allowed overflow-hidden rounded-xl border border-white/10 bg-surface/60 text-left opacity-55">
+              <div class="flex h-28 w-full items-center justify-center overflow-hidden bg-obsidian/60 p-4">
+                <img src="assets/games/valheim.png" alt="Valheim" class="max-h-full max-w-full object-contain grayscale" />
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-semibold text-white">Valheim</span>
+                  <span class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-gray-300">Coming Soon</span>
+                </div>
+                <p class="mt-1 text-xs text-gray-400">On the roadmap</p>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-disabled="true" disabled data-game="cs2" class="game-card group relative cursor-not-allowed overflow-hidden rounded-xl border border-white/10 bg-surface/60 text-left opacity-55">
+              <div class="flex h-28 w-full items-center justify-center overflow-hidden bg-obsidian/60 p-4">
+                <img src="assets/games/counter-strike-2.png" alt="Counter-Strike 2" class="max-h-full max-w-full object-contain grayscale" />
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-semibold text-white">Counter-Strike 2</span>
+                  <span class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-gray-300">Coming Soon</span>
+                </div>
+                <p class="mt-1 text-xs text-gray-400">On the roadmap</p>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-disabled="true" disabled data-game="ark" class="game-card group relative cursor-not-allowed overflow-hidden rounded-xl border border-white/10 bg-surface/60 text-left opacity-55">
+              <div class="flex h-28 w-full items-center justify-center overflow-hidden bg-obsidian/60 p-4">
+                <img src="assets/games/ark-ascended.png" alt="ARK: Survival Ascended" class="max-h-full max-w-full object-contain grayscale" />
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-semibold text-white">ARK: Ascended</span>
+                  <span class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-gray-300">Coming Soon</span>
+                </div>
+                <p class="mt-1 text-xs text-gray-400">On the roadmap</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Active game detail panel -->
+          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-surface p-6 sm:p-8 lg:col-span-5">
+            <div>
+              <div class="flex items-center justify-between gap-4">
+                <span id="gameBadge" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                  <span class="size-1.5 rounded-full bg-emerald-400"></span>
+                  Instant Provisioning
+                </span>
+                <span id="gameTag" class="font-mono text-xs text-gray-400">JAVA &amp; BEDROCK</span>
+              </div>
+
+              <h3 id="gameTitle" class="mt-5 font-serif text-3xl text-white sm:text-4xl">Minecraft</h3>
+              <p id="gameDesc" class="mt-3 text-sm leading-relaxed text-gray-300">
+                Run vanilla SMPs, high-player Paper networks, or heavy Forge and Fabric modpacks without TPS drops. Switch server editions, install plugins and mods from the panel, and manage worlds directly from the panel.
+              </p>
+
+              <div class="mt-6 space-y-3 border-t border-white/10 pt-6">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="text-gray-400">Supported Loaders</span>
+                  <span id="gameLoaders" class="font-mono text-xs text-white">Paper, Spigot, Vanilla, Forge, Fabric, Bedrock</span>
+                </div>
+                <div class="flex items-center justify-between text-sm">
+                  <span class="text-gray-400">Recommended Memory</span>
+                  <span id="gameRam" class="font-mono text-xs text-white">4 GB starter, upgradeable</span>
+                </div>
+                <div class="flex items-center justify-between text-sm">
+                  <span class="text-gray-400">Mod &amp; Plugin Source</span>
+                  <span id="gameMods" class="font-mono text-xs text-white">Modrinth, Spigot</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a id="gameCta" href="https://console.pilaris.pro/servers/new" class="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-obsidian transition hover:bg-gray-200">
+                Deploy Minecraft Server
+                <i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i>
+              </a>
+              <a href="#panel" class="inline-flex items-center justify-center rounded-full border border-white/15 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/5">
+                See panel
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INTERACTIVE CONTROL PANEL TOUR ============ -->
+      <section id="panel" class="border-y border-white/10 bg-surface/60 py-20 sm:py-28">
+        <div class="mx-auto max-w-7xl px-6">
+          <div class="mx-auto max-w-2xl text-center">
+            <h2 class="font-serif text-4xl tracking-tight text-white sm:text-5xl">
+              Every server tool in one unified control panel.
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-gray-400">
+              No clunky legacy panels or separate FTP clients required. Inspect the actual Pilaris interface across provisioning, live management, files, plugins, worlds, and backups.
+            </p>
+          </div>
+
+          <!-- Panel Tabs -->
+          <div class="mt-10 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Control panel screens">
+            <button type="button" role="tab" aria-selected="true" data-shot="dashboard" class="panel-tab rounded-full bg-white px-4 py-2 text-xs font-semibold text-obsidian transition">Overview</button>
+            <button type="button" role="tab" aria-selected="false" data-shot="servers" class="panel-tab rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white">Servers</button>
+            <button type="button" role="tab" aria-selected="false" data-shot="create" class="panel-tab rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white">Create Server</button>
+            <button type="button" role="tab" aria-selected="false" data-shot="manage" class="panel-tab rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white">Manage &amp; Console</button>
+            <button type="button" role="tab" aria-selected="false" data-shot="files" class="panel-tab rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white">File Manager</button>
+            <button type="button" role="tab" aria-selected="false" data-shot="plugins" class="panel-tab rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white">Plugins &amp; Mods</button>
+            <button type="button" role="tab" aria-selected="false" data-shot="worlds" class="panel-tab rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white">Worlds</button>
+            <button type="button" role="tab" aria-selected="false" data-shot="backups" class="panel-tab rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white">Backups</button>
+            <button type="button" role="tab" aria-selected="false" data-shot="store" class="panel-tab rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white">Store &amp; Credits</button>
+          </div>
+
+          <!-- Active Screenshot Display -->
+          <div class="mt-8 overflow-hidden rounded-2xl border border-white/15 bg-obsidian shadow-2xl">
+            <div class="flex flex-col justify-between gap-3 border-b border-white/10 bg-[#0B0D11] px-5 py-4 sm:flex-row sm:items-center">
+              <div>
+                <h3 id="panelTitle" class="text-sm font-semibold text-white">Dashboard Overview</h3>
+                <p id="panelDesc" class="mt-0.5 text-xs text-gray-400">Monitor active game servers, resource usage, and recent activity at a glance.</p>
+              </div>
+              <div class="flex items-center gap-3 self-start sm:self-auto">
+                <span id="panelPath" class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-xs text-gray-400">/dashboard</span>
+                <a href="https://console.pilaris.pro" class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white transition hover:bg-white/10">
+                  Open Console
+                  <i data-lucide="arrow-up-right" class="size-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+            <div class="bg-[#07080A]">
+              <img
+                id="panelImg"
+                src="assets/pilaris-dashboard-all/shots/dashboard.png"
+                alt="Pilaris Dashboard Overview"
+                class="block w-full object-cover object-top transition-opacity duration-200"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SERVER MANAGEMENT CAPABILITIES ============ -->
+      <section id="features" class="mx-auto max-w-7xl px-6 py-20 sm:py-28">
+        <div class="max-w-2xl">
+          <h2 class="font-serif text-4xl tracking-tight text-white sm:text-5xl">
+            Built for server admins, not generic cloud engineers.
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-gray-400">
+            Skip SSH setups, manual systemd scripts, and broken mod dependencies. Pilaris gives you the exact tools needed to run a stable community world.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          <!-- Feature 1 -->
+          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
+            <div>
+              <div class="flex size-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white">
+                <i data-lucide="package-plus" class="size-5" aria-hidden="true"></i>
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-white">One-click Modpacks &amp; Plugins</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-400">
+                Browse and install plugins, datapacks, and modpacks directly inside the panel. Automatic dependency resolution keeps your server booting cleanly after updates.
+              </p>
+            </div>
+            <div class="mt-6 overflow-hidden rounded-xl border border-white/10">
+              <img src="assets/pilaris-dashboard-all/shots/plugins.png" alt="Pilaris Plugins and Modpacks Manager" class="block w-full object-cover object-top" />
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
+            <div>
+              <div class="flex size-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white">
+                <i data-lucide="folder-code" class="size-5" aria-hidden="true"></i>
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-white">Web File Manager &amp; Config Editor</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-400">
+                Edit <code class="font-mono text-xs text-gray-200">server.properties</code>, <code class="font-mono text-xs text-gray-200">oxide.config.json</code>, or <code class="font-mono text-xs text-gray-200">PalWorldSettings.ini</code> right in your browser, or connect via SFTP for bulk transfers.
+              </p>
+            </div>
+            <div class="mt-6 overflow-hidden rounded-xl border border-white/10">
+              <img src="assets/pilaris-dashboard-all/shots/files.png" alt="Pilaris Web File Manager" class="block w-full object-cover object-top" />
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
+            <div>
+              <div class="flex size-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white">
+                <i data-lucide="globe" class="size-5" aria-hidden="true"></i>
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-white">Dedicated World Management</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-400">
+                Upload existing saves, switch between seasonal worlds, or reset the Nether and End without touching your main overworld or player inventories.
+              </p>
+            </div>
+            <div class="mt-6 overflow-hidden rounded-xl border border-white/10">
+              <img src="assets/pilaris-dashboard-all/shots/worlds.png" alt="Pilaris World Management" class="block w-full object-cover object-top" />
+            </div>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
+            <div>
+              <div class="flex size-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white">
+                <i data-lucide="history" class="size-5" aria-hidden="true"></i>
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-white">Backups &amp; Rollbacks</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-400">
+                Create a backup before mod updates, Rust wipes, or major community events. Restore your entire server state in one click if anything breaks. Backups are self-service and not guaranteed - keep your own copies of important worlds.
+              </p>
+            </div>
+            <div class="mt-6 overflow-hidden rounded-xl border border-white/10">
+              <img src="assets/pilaris-dashboard-all/shots/backups.png" alt="Pilaris Backups" class="block w-full object-cover object-top" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Step Deployment Flow -->
+        <div class="mt-10 grid gap-4 rounded-2xl border border-white/10 bg-surface/60 p-6 sm:grid-cols-3 sm:p-8">
+          <div class="flex gap-4">
+            <span class="flex size-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs font-medium text-white tabular-nums">1</span>
+            <div>
+              <h3 class="text-sm font-semibold text-white">Pick your game &amp; plan</h3>
+              <p class="mt-1 text-xs leading-relaxed text-gray-400">Choose your title, RAM/CPU allocation and resources in the Create wizard. There is currently one location: Stockholm, Sweden.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <span class="flex size-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs font-medium text-white tabular-nums">2</span>
+            <div>
+              <h3 class="text-sm font-semibold text-white">Install mods or upload worlds</h3>
+              <p class="mt-1 text-xs leading-relaxed text-gray-400">Add plugins in one click or drop your existing world save into the Web File Manager.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <span class="flex size-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs font-medium text-white tabular-nums">3</span>
+            <div>
+              <h3 class="text-sm font-semibold text-white">Share your IP &amp; play</h3>
+              <p class="mt-1 text-xs leading-relaxed text-gray-400">Monitor live TPS, console logs, and backups from any browser.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FREE TIER & PLR ECONOMY ============ -->
+      <section id="plc-economy" class="mx-auto max-w-7xl px-6 py-20 sm:py-28">
+        <div class="max-w-2xl">
+          <h2 class="font-serif text-4xl tracking-tight text-white sm:text-5xl">
+            One-time 72 hours free. Keep it running with PLR.
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-gray-400">
+            Every new account gets a one-time 72 hours of starter running credit, no credit card required; once used it does not come back, even if you delete the server. After that, the server runs on <strong class="font-semibold text-white">PLR</strong>, which you earn from optional offers inside the console. Running credit starts at 1.5 PLR/hour for the 2 GB reference server (2 GB RAM, 100% CPU, 10 GB disk); the default 4 GB server (4 GB RAM, 150% CPU, 10 GB disk) costs 2.44 PLR/hour. The console shows the exact hourly price for your server.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-8 lg:grid-cols-12">
+          <!-- Free Starter Tier Card -->
+          <div class="flex flex-col justify-between rounded-2xl border border-white/15 bg-surface p-6 sm:p-8 lg:col-span-5">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">Starter credit</span>
+                <span class="font-mono text-xs text-gray-400">one-time 72h, then PLR</span>
+              </div>
+              <h3 class="mt-5 font-serif text-3xl text-white">Base Game Server</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-400">
+                Everything you need to launch a private SMP, co-op world, or test server with full panel access.
+              </p>
+
+              <div class="mt-6 grid grid-cols-3 gap-3 rounded-xl border border-white/10 bg-obsidian p-4">
+                <div>
+                  <span class="text-[11px] text-gray-400">Memory</span>
+                  <p class="mt-0.5 font-mono text-base font-semibold text-white tabular-nums">4 GB RAM</p>
+                </div>
+                <div>
+                  <span class="text-[11px] text-gray-400">Storage</span>
+                  <p class="mt-0.5 font-mono text-base font-semibold text-white tabular-nums">10 GB Disk</p>
+                </div>
+                <div>
+                  <span class="text-[11px] text-gray-400">Compute</span>
+                  <p class="mt-0.5 font-mono text-base font-semibold text-white tabular-nums">150% CPU</p>
+                </div>
+              </div>
+
+              <ul class="mt-6 space-y-2.5 text-sm text-gray-300">
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="size-4 shrink-0 text-emerald-400" aria-hidden="true"></i>
+                  Full Web File Manager, SFTP &amp; Live Console
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="size-4 shrink-0 text-emerald-400" aria-hidden="true"></i>
+                  1-Click Plugins, Worlds &amp; Backups <span class="text-gray-500">(self-service; not guaranteed - keep your own copies)</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="size-4 shrink-0 text-emerald-400" aria-hidden="true"></i>
+                  Always-on Game-Aware DDoS Protection
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="refresh-cw" class="size-4 shrink-0 text-emerald-400" aria-hidden="true"></i>
+                  One-time 72 hours of starter credit per account. After that, renew with PLR: top up any amount and stack up to 30 days; presets are 1, 3 and 7 days
+                </li>
+              </ul>
+            </div>
+
+            <a href="https://console.pilaris.pro/servers/new" class="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-obsidian transition hover:bg-gray-200">
+              Start Free Server
+              <i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- PLR Earning & Spending Interactive Panel -->
+          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-surface p-6 sm:p-8 lg:col-span-7">
+            <div>
+              <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                <div>
+                  <h3 class="text-lg font-semibold text-white">Upgrade with PLR</h3>
+                  <p class="mt-1 text-xs text-gray-400">Choose how you spend your earned PLR coins.</p>
+                </div>
+                <div class="inline-flex rounded-full border border-white/10 bg-obsidian p-1" role="tablist" aria-label="PLR upgrade modes">
+                  <button type="button" role="tab" aria-selected="true" id="plcPermBtn" class="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-obsidian transition">Permanent Upgrades</button>
+                  <button type="button" role="tab" aria-selected="false" id="plcRentBtn" class="rounded-full px-4 py-1.5 text-xs font-medium text-gray-300 transition hover:text-white">Weekly Rentals</button>
+                </div>
+              </div>
+
+              <div id="plcModeBox" class="mt-6 rounded-xl border border-white/10 bg-obsidian p-5">
+                <h4 id="plcModeTitle" class="text-sm font-semibold text-white">Permanent Resource Upgrades</h4>
+                <p id="plcModeDesc" class="mt-1.5 text-sm leading-relaxed text-gray-400">
+                  Spend PLR once to permanently increase your server's RAM, disk space, or CPU allocation. Your upgraded specs stay on your account forever.
+                </p>
+              </div>
+
+              <h4 class="mt-8 text-xs font-medium uppercase tracking-wider text-gray-400">Optional ways to earn PLR</h4>
+              <div class="mt-3 grid gap-4 sm:grid-cols-2">
+                <div class="rounded-xl border border-white/10 bg-obsidian p-4">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="link" class="size-4 text-emerald-400" aria-hidden="true"></i>
+                    <span class="text-sm font-semibold text-white">Shortlinks</span>
+                  </div>
+                  <p class="mt-2 text-xs leading-relaxed text-gray-400">
+                    Optional shortlink offers in the dashboard add small amounts of PLR. Completing them is entirely voluntary.
+                  </p>
+                </div>
+
+                <div class="rounded-xl border border-white/10 bg-obsidian p-4">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="trophy" class="size-4 text-amber-400" aria-hidden="true"></i>
+                    <span class="text-sm font-semibold text-white">Offerwall Quests</span>
+                  </div>
+                  <p class="mt-2 text-xs leading-relaxed text-gray-400">
+                    Optional partner offers, surveys and milestones in the console can add larger amounts of PLR.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-5 text-xs text-gray-400">
+              <span>Manage your PLR balance in the Store tab</span>
+              <a href="https://console.pilaris.pro/store" class="font-medium text-white transition hover:text-gray-300">Open Store &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HOW FREE HOSTING & RENEWAL WORKS ============ -->
+      <section id="how-it-works" class="border-y border-white/10 bg-surface/60 py-20 sm:py-28">
+        <div class="mx-auto max-w-7xl px-6">
+          <div class="mx-auto max-w-2xl text-center">
+            <h2 class="font-serif text-4xl tracking-tight text-white sm:text-5xl">
+              How free hosting works on Pilaris.
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-gray-400">
+              No credit card. Your first 72 hours are on us - one-time starter credit per account. After that, keep the server online with PLR from the console (from 1.5 PLR/hour; 2.44 PLR/hour on the default 4 GB server), and upgrade whenever your world needs more power.
+            </p>
+          </div>
+
+          <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-2xl border border-white/10 bg-obsidian p-6">
+              <span class="inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs font-semibold text-white tabular-nums">01</span>
+              <h3 class="mt-4 text-base font-semibold text-white">Start your server</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-400">
+                Sign in with Discord and create a server with <span class="text-white">4 GB RAM</span>, <span class="text-white">10 GB Disk</span>, and <span class="text-white">150% CPU</span>. The first 72 hours are free (one-time starter credit per account).
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-obsidian p-6">
+              <span class="inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs font-semibold text-white tabular-nums">02</span>
+              <h3 class="mt-4 text-base font-semibold text-white">Fund your server with PLR</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-400">
+                After the one-time 72 starter hours, PLR covers running time and upgrades. Running credit is 1.5 PLR/hour at the 2 GB reference and 2.44 PLR/hour on the default 4 GB server; the console shows your exact rate. Earn PLR from optional shortlinks and offers in the console. A server naps after 15 minutes with no players to save your balance.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-obsidian p-6">
+              <span class="inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs font-semibold text-white tabular-nums">03</span>
+              <h3 class="mt-4 text-base font-semibold text-white">Top up any time</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-400">
+                Use PLR to add running credit to your server's balance — top up any amount, with up to <span class="text-white">30 days of credit</span> stacked at once.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-obsidian p-6">
+              <span class="inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs font-semibold text-white tabular-nums">04</span>
+              <h3 class="mt-4 text-base font-semibold text-white">Rent or upgrade forever</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-400">
+                Spend PLR to <span class="text-white">rent weekly boosts</span> for events or <span class="text-white">permanently upgrade</span> your RAM, Disk, and CPU.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FREE VS PLR-UPGRADED COMPARISON ============ -->
+      <section id="compare" class="mx-auto max-w-7xl px-6 py-20 sm:py-28">
+        <div class="max-w-2xl">
+          <h2 class="font-serif text-4xl tracking-tight text-white sm:text-5xl">
+            One-time 72 hours free out of the box. Expandable with PLR.
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-gray-400">
+            Every server includes the full Pilaris control panel. Use PLR when you want longer renewal windows or extra compute.
+          </p>
+        </div>
+
+        <div class="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-surface">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="border-b border-white/10 bg-obsidian/60 text-xs uppercase tracking-wider text-gray-400">
+                <tr>
+                  <th class="px-6 py-4 font-medium">Capability</th>
+                  <th class="px-6 py-4 font-medium text-white">Free Starter</th>
+                  <th class="px-6 py-4 font-medium text-emerald-300">With PLR Upgrades</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10 text-gray-300">
+                <tr>
+                  <td class="px-6 py-4 font-medium text-white">Base Memory (RAM)</td>
+                  <td class="px-6 py-4 font-mono tabular-nums">4 GB RAM</td>
+                  <td class="px-6 py-4 font-mono text-white tabular-nums">Permanent &amp; Weekly RAM Boosts</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 font-medium text-white">Storage</td>
+                  <td class="px-6 py-4 font-mono tabular-nums">10 GB Disk</td>
+                  <td class="px-6 py-4 font-mono text-white tabular-nums">Expandable Disk Allocation</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 font-medium text-white">CPU Allocation</td>
+                  <td class="px-6 py-4 font-mono tabular-nums">150% CPU</td>
+                  <td class="px-6 py-4 font-mono text-white tabular-nums">Scalable CPU Cores</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 font-medium text-white">Server Renewal</td>
+                  <td class="px-6 py-4">Renew with PLR</td>
+                  <td class="px-6 py-4 text-white">Top up any amount (up to 30 days stacked)</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 font-medium text-white">Control Panel, SFTP &amp; Backups</td>
+                  <td class="px-6 py-4 text-emerald-400">Included (self-service)</td>
+                  <td class="px-6 py-4 text-emerald-400">Included (self-service)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="mt-3 max-w-2xl text-xs leading-relaxed text-gray-400">Backups are a self-service feature and are not guaranteed. Keep your own copies of important worlds and data.</p>
+      </section>
+
+      <!-- ============ INTERACTIVE SERVER SIZING ESTIMATOR ============ -->
+      <section id="estimator" class="mx-auto max-w-7xl px-6 py-20 sm:py-28">
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-5">
+            <h2 class="font-serif text-4xl tracking-tight text-white sm:text-5xl">
+              Right-size your server before you deploy.
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-gray-400">
+              Not sure how much memory your modpack or player count needs? Use the estimator to get a practical hardware baseline, then launch directly in the Pilaris Console.
+            </p>
+            <div class="mt-6 rounded-xl border border-white/10 bg-surface p-4">
+              <div class="flex items-start gap-3">
+                <i data-lucide="coins" class="mt-0.5 size-5 shrink-0 text-gray-300" aria-hidden="true"></i>
+                <div>
+                  <h3 class="text-sm font-semibold text-white">Flexible Pilaris Credits</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-gray-400">
+                    Top up credits in the Store tab, scale RAM or storage up and down as your community grows, and never pay for idle servers you aren't running.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-surface p-6 sm:p-8 lg:col-span-7">
+            <div class="grid gap-6 sm:grid-cols-2">
+              <div>
+                <label for="estGame" class="block text-xs font-medium text-gray-300">Minecraft Server Type</label>
+                <select id="estGame" class="mt-2 w-full rounded-lg border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-white/40 focus:outline-none">
+                  <option value="vanilla" selected>Vanilla / Paper SMP</option>
+                  <option value="plugins">Paper with Plugins</option>
+                  <option value="modded">Forge / Fabric Modpack</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="estPlayers" class="block text-xs font-medium text-gray-300">Expected Concurrent Players</label>
+                <select id="estPlayers" class="mt-2 w-full rounded-lg border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-white/40 focus:outline-none">
+                  <option value="small" selected>2 – 6 players (Friends / Co-op)</option>
+                  <option value="medium">6 – 15 players (Community)</option>
+                  <option value="large">15+ players (Large SMP)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-3 gap-4 rounded-xl border border-white/10 bg-obsidian p-5">
+              <div>
+                <span class="text-xs text-gray-400">Recommended RAM</span>
+                <p id="estRam" class="mt-1 font-mono text-lg font-semibold text-white tabular-nums">4 GB (Free)</p>
+              </div>
+              <div>
+                <span class="text-xs text-gray-400">CPU Allocation</span>
+                <p id="estCpu" class="mt-1 font-mono text-lg font-semibold text-white tabular-nums">150% (Free)</p>
+              </div>
+              <div>
+                <span class="text-xs text-gray-400">Disk</span>
+                <p id="estDisk" class="mt-1 font-mono text-lg font-semibold text-white tabular-nums">10 GB (Free)</p>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
+              <p id="estNote" class="text-xs text-gray-400">Fits comfortably on the Free Starter tier (4 GB RAM · 10 GB Disk · 150% CPU).</p>
+              <a href="https://console.pilaris.pro/servers/new" class="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-gray-200">
+                Launch in Console
+                <i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section id="faq" class="border-t border-white/10 bg-surface/40 py-20 sm:py-28">
+        <div class="mx-auto max-w-3xl px-6">
+          <h2 class="text-center font-serif text-4xl tracking-tight text-white sm:text-5xl">
+            Frequently asked questions
+          </h2>
+          <p class="mt-4 text-center text-base text-gray-400">
+            Everything you need to know about deploying and managing game servers on Pilaris.
+          </p>
+
+          <div class="mt-12 divide-y divide-white/10 border-y border-white/10">
+            <details class="group py-5" open>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white">
+                Can I upload my existing world or modpack?
+                <i data-lucide="chevron-down" class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180" aria-hidden="true"></i>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-gray-400">
+                Yes. You can upload existing world folders, plugin configs, or custom server jars using the built-in Web File Manager or via SFTP.
+              </p>
+            </details>
+
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white">
+                How does DDoS protection work for game traffic?
+                <i data-lucide="chevron-down" class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180" aria-hidden="true"></i>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-gray-400">
+                The Stockholm node includes always-on L3/L4/L7 mitigation tuned for UDP game protocols and query ports, filtering malicious floods without adding noticeable latency for players.
+              </p>
+            </details>
+
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white">
+                Can I switch games or upgrade RAM later?
+                <i data-lucide="chevron-down" class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180" aria-hidden="true"></i>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-gray-400">
+                Yes. You can scale your server's RAM, CPU, and storage from the control panel as your player count or modpack grows, without losing your world data.
+              </p>
+            </details>
+
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white">
+                Are backups included?
+                <i data-lucide="chevron-down" class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180" aria-hidden="true"></i>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-gray-400">
+                Yes, as a self-service feature. You can create a backup snapshot before risky updates and restore it in one click from the Backups tab. Backups are not guaranteed, so keep your own copies of anything important.
+              </p>
+            </details>
+
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white">
+                Is the 72-hour starter credit a repeating trial?
+                <i data-lucide="chevron-down" class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180" aria-hidden="true"></i>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-gray-400">
+                No. It is one-time 72 hours of running credit per account, not per server. Once used it does not come back, even if you delete the server; later servers start at zero until you top up PLR.
+              </p>
+            </details>
+
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white">
+                Why does Discord sign-in ask to join a server?
+                <i data-lucide="chevron-down" class="size-4 shrink-0 text-gray-400 transition group-open:rotate-180" aria-hidden="true"></i>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-gray-400">
+                Sign-in needs only your Discord identity and email address. The extra server-join permission (<code class="font-mono text-xs">guilds.join</code>) is used only to add you to the official Pilaris Discord community server. You can leave it at any time without losing your Pilaris account.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FOOTER CTA ============ -->
+      <section class="mx-auto max-w-7xl px-6 py-20 sm:py-24">
+        <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-surface p-8 text-center sm:p-14">
+          <h2 class="mx-auto max-w-2xl font-serif text-4xl tracking-tight text-white sm:text-5xl">
+            Ready to launch your next world?
+          </h2>
+          <p class="mx-auto mt-4 max-w-xl text-base text-gray-400">
+            Open the Pilaris Console, pick your game, and have your server online in seconds.
+          </p>
+          <div class="mt-8 flex justify-center">
+            <a href="https://console.pilaris.pro" class="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-obsidian shadow-lg transition hover:bg-gray-200">
+              Open Pilaris Console
+              <i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-white/10 bg-obsidian">
+    <div class="mx-auto max-w-7xl px-6 py-12">
+      <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+        <div>
+          <a href="#top" class="inline-flex items-center" aria-label="Pilaris home">
+            <img src="assets/pilaris-wordmark.png" alt="Pilaris" class="h-6 w-auto" />
+          </a>
+          <p class="mt-3 max-w-xs text-xs leading-relaxed text-gray-400">
+            Free Minecraft hosting with self-service backups and a unified control panel.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-6 text-xs text-gray-400">
+          <a href="#games" class="transition hover:text-white">Games</a>
+          <a href="#panel" class="transition hover:text-white">Control Panel</a>
+          <a href="#plc-economy" class="transition hover:text-white">Free Tier &amp; PLR</a>
+          <a href="#features" class="transition hover:text-white">Server Tools</a>
+          <a href="https://console.pilaris.pro/docs" class="transition hover:text-white">Docs</a>
+          <a href="https://status.pilaris.pro/" class="transition hover:text-white">Status</a>
+          <a href="https://discord.gg/Vsujk4cq5G" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">Community</a>
+          <a href="guides/" class="transition hover:text-white">Guides</a>
+          <a href="about/" class="transition hover:text-white">About</a>
+          <a href="contact/" class="transition hover:text-white">Contact</a>
+          <a href="privacy/" class="transition hover:text-white">Privacy</a>
+          <a href="terms/" class="transition hover:text-white">Terms</a>
+          <a href="acceptable-use/" class="transition hover:text-white">Acceptable Use</a>
+        </div>
+      </div>
+
+      <div class="mt-10 border-t border-white/10 pt-6 text-xs text-gray-500">
+        &copy; <span id="year"></span> Pilaris. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = menuBtn.querySelector('[data-menu-icon]');
+    const closeIcon = menuBtn.querySelector('[data-close-icon]');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!open));
+      menuIcon.classList.toggle('hidden', !open);
+      closeIcon.classList.toggle('hidden', open);
+    });
+
+    // Supported Games interactive switcher
+    const gamesData = {
+      minecraft: {
+        title: 'Minecraft',
+        tag: 'JAVA & BEDROCK',
+        desc: 'Run vanilla SMPs, high-player Paper networks, or heavy Forge and Fabric modpacks without TPS drops. Switch server editions, install plugins and mods from the panel, and manage worlds directly from the panel.',
+        loaders: 'Paper, Spigot, Vanilla, Forge, Fabric, Bedrock',
+        ram: '4 GB starter, upgradeable',
+        mods: 'Modrinth, Spigot',
+        cta: 'Deploy Minecraft Server'
+      },
+      rust: {
+        title: 'Rust (Coming Soon)',
+        tag: 'COMING SOON',
+        desc: 'Rust server hosting is currently on our roadmap. Follow status.pilaris.pro or our Discord for launch updates.',
+        loaders: 'Oxide / uMod (Planned)',
+        ram: '8 GB – 16 GB',
+        mods: 'uMod, Custom Maps',
+        cta: 'Get launch updates on Discord',
+        href: 'https://discord.gg/Vsujk4cq5G'
+      },
+      palworld: {
+        title: 'Palworld (Coming Soon)',
+        tag: 'COMING SOON',
+        desc: 'Palworld dedicated server hosting is currently on our roadmap. Follow status.pilaris.pro for launch updates.',
+        loaders: 'Dedicated SteamCMD (Planned)',
+        ram: '8 GB – 16 GB',
+        mods: 'Server Configs',
+        cta: 'Get launch updates on Discord',
+        href: 'https://discord.gg/Vsujk4cq5G'
+      },
+      valheim: {
+        title: 'Valheim (Coming Soon)',
+        tag: 'COMING SOON',
+        desc: 'Valheim dedicated server hosting is currently on our roadmap. Follow status.pilaris.pro for launch updates.',
+        loaders: 'BepInEx (Planned)',
+        ram: '4 GB – 8 GB',
+        mods: 'Thunderstore',
+        cta: 'Get launch updates on Discord',
+        href: 'https://discord.gg/Vsujk4cq5G'
+      },
+      cs2: {
+        title: 'Counter-Strike 2 (Coming Soon)',
+        tag: 'COMING SOON',
+        desc: 'Counter-Strike 2 server hosting is currently on our roadmap. Follow status.pilaris.pro for launch updates.',
+        loaders: 'CS2 Dedicated (Planned)',
+        ram: '4 GB – 8 GB',
+        mods: 'Steam Workshop',
+        cta: 'Get launch updates on Discord',
+        href: 'https://discord.gg/Vsujk4cq5G'
+      },
+      ark: {
+        title: 'ARK: Survival Ascended (Coming Soon)',
+        tag: 'COMING SOON',
+        desc: 'ARK: Survival Ascended hosting is currently on our roadmap. Follow status.pilaris.pro for launch updates.',
+        loaders: 'ASA Dedicated (Planned)',
+        ram: '12 GB – 24 GB',
+        mods: 'CurseForge Mods',
+        cta: 'Get launch updates on Discord',
+        href: 'https://discord.gg/Vsujk4cq5G'
+      }
+    };
+
+    const gameCards = Array.from(document.querySelectorAll('.game-card'));
+    function selectGame(card) {
+      const key = card.dataset.game;
+      const data = gamesData[key];
+      if (!data) return;
+
+      gameCards.forEach(c => {
+        c.setAttribute('aria-selected', 'false');
+        c.classList.remove('border-white/30', 'ring-1', 'ring-white/30');
+        c.classList.add('border-white/10');
+      });
+      card.setAttribute('aria-selected', 'true');
+      card.classList.remove('border-white/10');
+      card.classList.add('border-white/30', 'ring-1', 'ring-white/30');
+
+      document.getElementById('gameTitle').textContent = data.title;
+      document.getElementById('gameTag').textContent = data.tag;
+      document.getElementById('gameDesc').textContent = data.desc;
+      document.getElementById('gameLoaders').textContent = data.loaders;
+      document.getElementById('gameRam').textContent = data.ram;
+      document.getElementById('gameMods').textContent = data.mods;
+      const ctaEl = document.getElementById('gameCta');
+      ctaEl.firstChild.textContent = data.cta + ' ';
+      ctaEl.href = data.href || 'https://console.pilaris.pro/servers/new';
+    }
+    gameCards.forEach((card, idx) => {
+      card.addEventListener('click', () => selectGame(card));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = gameCards[(idx + 1) % gameCards.length];
+          next.focus();
+          selectGame(next);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = gameCards[(idx - 1 + gameCards.length) % gameCards.length];
+          prev.focus();
+          selectGame(prev);
+        }
+      });
+    });
+
+    // Control Panel Tour interactive switcher
+    const panelShots = {
+      dashboard: {
+        title: 'Dashboard Overview',
+        desc: 'Monitor active game servers, resource usage, and recent activity at a glance.',
+        path: '/dashboard',
+        src: 'assets/pilaris-dashboard-all/shots/dashboard.png'
+      },
+      servers: {
+        title: 'Server Fleet',
+        desc: 'View all your running game instances, IP addresses, and live player status in one list.',
+        path: '/servers',
+        src: 'assets/pilaris-dashboard-all/shots/servers.png'
+      },
+      create: {
+        title: 'Create Server',
+        desc: 'Pick your game, resources, and the Stockholm location to deploy a new server in seconds.',
+        path: '/servers/create',
+        src: 'assets/pilaris-dashboard-all/shots/create.png'
+      },
+      manage: {
+        title: 'Manage & Live Console',
+        desc: 'Send console commands, watch real-time logs, and track CPU/RAM telemetry.',
+        path: '/servers/manage',
+        src: 'assets/pilaris-dashboard-all/shots/manage.png'
+      },
+      files: {
+        title: 'Web File Manager',
+        desc: 'Browse directories, upload world saves, and edit configuration files in the browser.',
+        path: '/servers/files',
+        src: 'assets/pilaris-dashboard-all/shots/files.png'
+      },
+      plugins: {
+        title: 'Plugins & Modpacks',
+        desc: 'Search and install plugins or modpacks with one click directly onto your server.',
+        path: '/servers/plugins',
+        src: 'assets/pilaris-dashboard-all/shots/plugins.png'
+      },
+      worlds: {
+        title: 'World Management',
+        desc: 'Manage active worlds, upload custom maps, and reset dimensions safely.',
+        path: '/servers/worlds',
+        src: 'assets/pilaris-dashboard-all/shots/worlds.png'
+      },
+      backups: {
+        title: 'Backups',
+        desc: 'Create a backup snapshot before risky changes and restore it with 1-click rollback. Self-service and not guaranteed - keep your own copies.',
+        path: '/servers/backups',
+        src: 'assets/pilaris-dashboard-all/shots/backups.png'
+      },
+      store: {
+        title: 'Store & Credits',
+        desc: 'Manage your Pilaris Credits, upgrade server resources, and view billing history.',
+        path: '/store',
+        src: 'assets/pilaris-dashboard-all/shots/store.png'
+      }
+    };
+
+    const panelTabs = Array.from(document.querySelectorAll('.panel-tab'));
+    function selectPanelTab(tab) {
+      const key = tab.dataset.shot;
+      const shot = panelShots[key];
+      if (!shot) return;
+
+      panelTabs.forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.className = 'panel-tab rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white';
+      });
+      tab.setAttribute('aria-selected', 'true');
+      tab.className = 'panel-tab rounded-full bg-white px-4 py-2 text-xs font-semibold text-obsidian transition';
+
+      document.getElementById('panelTitle').textContent = shot.title;
+      document.getElementById('panelDesc').textContent = shot.desc;
+      document.getElementById('panelPath').textContent = shot.path;
+      const img = document.getElementById('panelImg');
+      img.src = shot.src;
+      img.alt = 'Pilaris ' + shot.title;
+    }
+    panelTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectPanelTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = panelTabs[(idx + 1) % panelTabs.length];
+          next.focus();
+          selectPanelTab(next);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = panelTabs[(idx - 1 + panelTabs.length) % panelTabs.length];
+          prev.focus();
+          selectPanelTab(prev);
+        }
+      });
+    });
+
+    // PLR Upgrade vs Weekly Rental toggle
+    const plcPermBtn = document.getElementById('plcPermBtn');
+    const plcRentBtn = document.getElementById('plcRentBtn');
+    const plcModeTitle = document.getElementById('plcModeTitle');
+    const plcModeDesc = document.getElementById('plcModeDesc');
+
+    plcPermBtn.addEventListener('click', () => {
+      plcPermBtn.setAttribute('aria-selected', 'true');
+      plcRentBtn.setAttribute('aria-selected', 'false');
+      plcPermBtn.className = 'rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-obsidian transition';
+      plcRentBtn.className = 'rounded-full px-4 py-1.5 text-xs font-medium text-gray-300 transition hover:text-white';
+      plcModeTitle.textContent = 'Permanent Resource Upgrades';
+      plcModeDesc.textContent = 'Spend PLR once to permanently increase your server\'s RAM, disk space, or CPU allocation. Your upgraded specs stay on your account forever.';
+    });
+
+    plcRentBtn.addEventListener('click', () => {
+      plcRentBtn.setAttribute('aria-selected', 'true');
+      plcPermBtn.setAttribute('aria-selected', 'false');
+      plcRentBtn.className = 'rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-obsidian transition';
+      plcPermBtn.className = 'rounded-full px-4 py-1.5 text-xs font-medium text-gray-300 transition hover:text-white';
+      plcModeTitle.textContent = 'Weekly Resource Rentals';
+      plcModeDesc.textContent = 'Rent extra RAM, Disk, or CPU for 7 days at a time using PLR—ideal for weekend modpack events, Rust wipes, or temporary player spikes.';
+    });
+
+    // Server Sizing Estimator (centered on Free Starter: 4 GB RAM, 10 GB Disk, 150% CPU)
+    const sizingMatrix = {
+      vanilla: {
+        small: { ram: '4 GB (Free)', cpu: '150% (Free)', disk: '10 GB (Free)', note: 'Fits comfortably on the Free Starter tier (4 GB RAM · 10 GB Disk · 150% CPU).' },
+        medium: { ram: '3–4 GB', cpu: '150%', disk: '5 GB', note: 'Start free, then use PLR weekly rentals or permanent upgrades for extra chunk headroom.' },
+        large: { ram: '6 GB+', cpu: '200%', disk: '8 GB+', note: 'Recommended to upgrade RAM and CPU permanently with PLR for smooth 15+ player worlds.' }
+      },
+      plugins: {
+        small: { ram: '4 GB (Free)', cpu: '150% (Free)', disk: '10 GB (Free)', note: 'Free Starter handles Paper with light plugins for friends.' },
+        medium: { ram: '4 GB', cpu: '150%', disk: '5 GB', note: 'Add a quick PLR RAM & Disk boost for 15+ plugins and larger world borders.' },
+        large: { ram: '6–8 GB', cpu: '200%', disk: '10 GB', note: 'Upgrade permanently with PLR to keep TPS steady with heavy plugin suites.' }
+      },
+      modded: {
+        small: { ram: '4 GB', cpu: '150%', disk: '6 GB', note: 'Start on Free Starter, then rent or upgrade RAM with PLR for Forge/Fabric packs.' },
+        medium: { ram: '6 GB', cpu: '200%', disk: '8 GB', note: 'Use PLR permanent upgrades or weekly rentals for smooth modded co-op.' },
+        large: { ram: '8 GB+', cpu: '250%', disk: '12 GB+', note: 'Heavy modpacks with 15+ players benefit from permanent PLR RAM & CPU upgrades.' }
+      }
+    };
+
+    const estGame = document.getElementById('estGame');
+    const estPlayers = document.getElementById('estPlayers');
+    function updateEstimator() {
+      const rec = sizingMatrix[estGame.value][estPlayers.value];
+      document.getElementById('estRam').textContent = rec.ram;
+      document.getElementById('estCpu').textContent = rec.cpu;
+      document.getElementById('estDisk').textContent = rec.disk;
+      document.getElementById('estNote').textContent = rec.note;
+    }
+    estGame.addEventListener('change', updateEstimator);
+    estPlayers.addEventListener('change', updateEstimator);
+  </script>
+</body>
+</html>
